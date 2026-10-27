@@ -72,6 +72,109 @@ def wa_link(site, message=""):
     return "https://wa.me/%s?text=%s" % (phone, quote(message))
 
 
+# ---------------------------------------------------------------
+# Mensajes iniciales de WhatsApp
+# ---------------------------------------------------------------
+# El mensaje se abre ya escrito en el chat: el cliente solo confirma o
+# completa los datos, y la asesora comercial recibe el caso calificado.
+# El destino es siempre site["whatsapp"] (un unico numero en el sitio).
+# Se pueden sobrescribir desde data/content.js con site["waMessage"]
+# (mensaje general) o services[].waMessage (mensaje por servicio).
+
+WA_GENERAL = (
+    "Hola Arqtwan, quiero cotizar un proyecto.\n"
+    "- Necesito: licencia de construcción / ampliación / segundo piso / "
+    "legalización / diseño / obra / remodelación\n"
+    "- Ubicación del predio (barrio o municipio): \n"
+    "- Área aproximada: ___ m²"
+)
+
+WA_LICENCIAS = (
+    "Hola Arqtwan, necesito una licencia de construcción.\n"
+    "Mi caso es (escribo el número):\n"
+    "1) Obra nueva\n"
+    "2) Ampliación\n"
+    "3) Segundo piso\n"
+    "4) Legalización\n"
+    "- Ubicación del predio (barrio o municipio): \n"
+    "- Área aproximada: ___ m²\n"
+    "- ¿Ya tienes planos o una licencia anterior?: "
+)
+
+WA_SERVICIOS = {
+    "arquitectura": (
+        "Hola Arqtwan, necesito diseño arquitectónico.\n"
+        "- Ubicación y área del predio: \n"
+        "- Uso (vivienda, comercio u otro): \n"
+        "- Etapa actual (idea, lote, planos, licencia): "
+    ),
+    "construccion": (
+        "Hola Arqtwan, quiero construir.\n"
+        "- Ubicación: \n"
+        "- Área a construir: ___ m²\n"
+        "- ¿Ya tienes licencia y planos aprobados?: \n"
+        "- Etapa actual de la obra: "
+    ),
+    "remodelacion": (
+        "Hola Arqtwan, quiero remodelar.\n"
+        "- Ubicación: \n"
+        "- Qué quieres cambiar: \n"
+        "- ¿La intervención toca estructura, fachada o redes?: \n"
+        "- ¿El inmueble es propio o en arriendo?: "
+    ),
+    "ampliacion": (
+        "Hola Arqtwan, quiero ampliar o hacer un segundo piso.\n"
+        "- Ubicación del predio: \n"
+        "- Área a ampliar: ___ m²\n"
+        "- ¿Ya tienes planos o estudio estructural?: \n"
+        "- ¿La licencia anterior permite el segundo piso?: "
+    ),
+    "comercial": (
+        "Hola Arqtwan, necesito adecuar un local u oficina.\n"
+        "- Ubicación: \n"
+        "- Área: ___ m²\n"
+        "- Uso que tendrá el local: \n"
+        "- Fecha en la que quieres abrir: "
+    ),
+    "administracion": (
+        "Hola Arqtwan, necesito administración de obra.\n"
+        "- Ubicación: \n"
+        "- Etapa actual de la obra: \n"
+        "- Área y presupuesto aproximado: "
+    ),
+}
+
+
+def wa_text(site, slug=None, service=None):
+    """Mensaje inicial segun la pagina que ve el cliente."""
+    if service and service.get("waMessage"):
+        return service["waMessage"]
+    if not slug and site.get("waMessage"):
+        return site["waMessage"]
+    if slug == "licencias":
+        return WA_LICENCIAS
+    return WA_SERVICIOS.get(slug or "", WA_GENERAL)
+
+
+def wa_attr(text):
+    """Texto para el atributo data-wa: escapado y en una sola linea."""
+    return esc(text).replace("\n", "&#10;")
+
+
+def wa_anchor(site, message, classes, origin, label):
+    """Enlace de WhatsApp con href real, util incluso sin JavaScript."""
+    return (
+        '<a class="{classes}" href="{href}" data-wa="{msg}" '
+        'data-wa-origen="{origin}" target="_blank" rel="noopener">{label}</a>'
+    ).format(
+        classes=classes,
+        href=esc(wa_link(site, message)),
+        msg=wa_attr(message),
+        origin=esc(origin),
+        label=label,
+    )
+
+
 def jsonld_block(data):
     return (
         '<script type="application/ld+json">\n'
@@ -216,7 +319,8 @@ def footer(ctx):
     site = ctx["site"]
     rel = ctx["rel"]
     phone = site.get("whatsappDisplay", "")
-    href = wa_link(site, "Hola Arqtwan, quiero información sobre un proyecto.")
+    wa_msg = wa_text(site)
+    href = wa_link(site, wa_msg)
 
     service_links = "\n".join(
         '          <li><a href="{rel}servicios/{slug}.html">{name}</a></li>'.format(
@@ -260,7 +364,7 @@ def footer(ctx):
       <div>
         <h2 class="footer-title">Contacto</h2>
         <ul class="footer-contact">
-          <li><strong>WhatsApp</strong><a href="{wa}" data-wa="Hola Arqtwan, quiero información sobre un proyecto." data-wa-origen="footer" target="_blank" rel="noopener">{phone}</a></li>
+          <li><strong>WhatsApp</strong><a href="{wa}" data-wa="{wa_msg}" data-wa-origen="footer" target="_blank" rel="noopener">{phone}</a></li>
           <li><strong>Horario</strong>{hours}</li>
           <li><strong>Cobertura</strong>{area}</li>
         </ul>
@@ -281,6 +385,7 @@ def footer(ctx):
         services=service_links,
         zonas=zone_links,
         wa=esc(href),
+        wa_msg=wa_attr(wa_msg),
         phone=esc(phone),
         hours=esc(site.get("hours", "")),
         area=esc(site.get("serviceArea", "")),
@@ -288,14 +393,15 @@ def footer(ctx):
 
 
 def floats(ctx):
-    wa_href = wa_link(ctx["site"], "Hola Arqtwan, quiero cotizar un proyecto.")
+    wa_msg = wa_text(ctx["site"])
+    wa_href = wa_link(ctx["site"], wa_msg)
     return """
-<a class="wa-float" data-wa="Hola Arqtwan, quiero cotizar un proyecto." data-wa-origen="flotante" href="{wa}" target="_blank" rel="noopener" aria-label="Escribir a Arqtwan por WhatsApp">
+<a class="wa-float" data-wa="{wa_msg}" data-wa-origen="flotante" href="{wa}" target="_blank" rel="noopener" aria-label="Escribir a Arqtwan por WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.57.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg>
   <span>WhatsApp</span>
 </a>
 <button class="back-to-top" data-back-top type="button" aria-label="Volver al inicio de la página"></button>
-""".format(wa=esc(wa_href))
+""".format(wa=esc(wa_href), wa_msg=wa_attr(wa_msg))
 
 
 def page(ctx, body, page_class=""):
@@ -410,7 +516,7 @@ def hero_home(ctx):
     <p class="hero__lede">{lede}</p>
     <div class="hero__actions">
       <a class="btn btn--primary" href="{rel}contacto.html">Cotizar mi proyecto</a>
-      <a class="btn btn--ghost" data-wa="Hola Arqtwan, quiero cotizar un proyecto." data-wa-origen="hero" href="#">Escribir por WhatsApp</a>
+      {wa_hero}
     </div>
     <div class="hero__meta">
       <span>{years} años de experiencia</span>
@@ -425,6 +531,7 @@ def hero_home(ctx):
         kicker=kicker,
         title=title,
         lede=lede,
+        wa_hero=wa_anchor(site, wa_text(site), "btn btn--ghost", "hero", "Escribir por WhatsApp"),
         years=years,
         area=esc(site.get("serviceArea", "Atención en Colombia")),
         hours=esc(site.get("hours", "")),
@@ -549,12 +656,15 @@ def faq_section(ctx, items, title="Preguntas frecuentes", lede=None, section_cla
     )
 
 
-def cta_band(ctx, title="¿Tienes un predio, un plano o una idea?", text=None):
+def cta_band(ctx, title="¿Tienes un predio, un plano o una idea?", text=None, slug=None):
     rel = ctx["rel"]
+    site = ctx["site"]
     text = text or (
         "Cuéntanos en qué etapa estás y te decimos qué conviene revisar primero, "
         "sin compromiso y sin tecnicismos innecesarios."
     )
+    wa_label = "Cotizar por WhatsApp" if slug == "licencias" else "WhatsApp"
+    wa_btn = wa_anchor(site, wa_text(site, slug), "btn btn--light", "cta", wa_label)
     return """<section class="cta-band" aria-labelledby="cta-title">
   <div class="container">
     <div class="cta-band__inner">
@@ -564,11 +674,11 @@ def cta_band(ctx, title="¿Tienes un predio, un plano o una idea?", text=None):
       </div>
       <div class="cta-band__actions reveal">
         <a class="btn btn--primary" href="{rel}contacto.html">Cotizar proyecto</a>
-        <a class="btn btn--light" data-wa="Hola Arqtwan, quiero cotizar un proyecto." data-wa-origen="cta" href="#">WhatsApp</a>
+        {wa_btn}
       </div>
     </div>
   </div>
-</section>""".format(title=esc(title), text=esc(text), rel=rel)
+</section>""".format(title=esc(title), text=esc(text), rel=rel, wa_btn=wa_btn)
 
 
 def quote_form(ctx, dark=False):
@@ -605,7 +715,7 @@ def quote_form(ctx, dark=False):
     </div>
     <div class="field">
       <label for="qf-mensaje">Cuéntanos del proyecto</label>
-      <textarea class="textarea" id="qf-mensaje" name="mensaje" placeholder="Tipo de proyecto, área aproximada, etapa actual, ubicación…"></textarea>
+      <textarea class="textarea" id="qf-mensaje" name="mensaje" placeholder="Tipo de trámite (licencia nueva, ampliación, segundo piso, legalización, diseño u obra), área aproximada, etapa actual y ubicación…"></textarea>
     </div>
     <div class="field">
       <label for="qf-acepto" style="text-transform:none;letter-spacing:0;font-family:var(--font-body);font-size:0.82rem;font-weight:400;color:var(--text-soft)">
@@ -942,11 +1052,39 @@ def zone_body(ctx, z):
 def service_body(ctx, s):
     rel = ctx["rel"]
     name = s["name"]
-    actions = (
-        '          <a class="btn btn--primary" href="{rel}contacto.html">Cotizar este servicio</a>\n'
-        '          <a class="btn btn--ghost" data-wa="Hola Arqtwan, quiero información sobre {name}." '
-        'data-wa-origen="servicio-{slug}" href="#">Preguntar por WhatsApp</a>'
-    ).format(rel=rel, name=esc(name), slug=esc(s["slug"]))
+    mensaje = wa_text(ctx["site"], s["slug"], s)
+    origin = "servicio-" + s["slug"]
+    if s["slug"] == "licencias":
+        # CTA principal directo a WhatsApp: el cliente llega con el caso escrito
+        # y la asesora comercial cierra la cita sin pasos intermedios.
+        actions = wa_anchor(
+            ctx["site"],
+            mensaje,
+            "btn btn--primary",
+            origin,
+            "Cotizar por WhatsApp",
+        ) + (
+            '\n          <a class="btn btn--ghost" href="{rel}contacto.html">'
+            "Usar el formulario</a>"
+        ).format(rel=rel)
+        block_cta = wa_anchor(
+            ctx["site"],
+            mensaje,
+            "btn btn--primary btn--block mt-2",
+            origin + "-entregables",
+            "Cotizar mi licencia por WhatsApp",
+        )
+    else:
+        actions = (
+            '          <a class="btn btn--primary" href="{rel}contacto.html">'
+            "Cotizar este servicio</a>\n          "
+        ).format(rel=rel) + wa_anchor(
+            ctx["site"], mensaje, "btn btn--ghost", origin, "Preguntar por WhatsApp"
+        )
+        block_cta = (
+            '<a class="btn btn--primary btn--block mt-2" href="{rel}contacto.html">'
+            "Solicitar cotización</a>"
+        ).format(rel=rel)
 
     bullets = "\n".join(
         "          <li>{}</li>".format(esc(b)) for b in s.get("bullets", [])
@@ -1003,7 +1141,7 @@ def service_body(ctx, s):
 {deliverables}
           </ul>
           <p class="form__note mt-2">Los entregables finales se ajustan al alcance acordado en la propuesta.</p>
-          <a class="btn btn--primary btn--block mt-2" href="{rel}contacto.html">Solicitar cotización</a>
+          {block_cta}
         </div>
       </div>
     </div>
@@ -1015,6 +1153,7 @@ def service_body(ctx, s):
         deliverables=deliverables,
         rel=rel,
         plate_note=esc(plate_note),
+        block_cta=block_cta,
 
     )
 
@@ -1031,6 +1170,7 @@ def service_body(ctx, s):
                 "¿Necesitas {}?".format(name.lower()),
                 "Escríbenos con la ubicación del predio y el estado actual del proyecto. "
                 "Te decimos con claridad qué se puede hacer y qué hace falta.",
+                slug=s["slug"],
             ),
         ]
     )
@@ -1132,6 +1272,7 @@ def projects_body(ctx):
 def contact_body(ctx):
     site = ctx["site"]
     rel = ctx["rel"]
+    wa_msg = wa_text(site)
     hero = page_hero(
         ctx,
         [("Inicio", rel + "index.html"), ("Contacto", "")],
@@ -1139,10 +1280,13 @@ def contact_body(ctx):
         "Hablemos de tu proyecto",
         "Cuéntanos en qué etapa estás: idea, predio, planos, licencia o obra en curso. Te respondemos con un diagnóstico inicial y los siguientes pasos concretos.",
         actions=(
-            '          <a class="btn btn--primary" data-wa="Hola Arqtwan, quiero información sobre un proyecto." '
-            'data-wa-origen="contacto-hero" href="#">Escribir por WhatsApp</a>\n'
+            wa_anchor(site, wa_msg, "btn btn--primary", "contacto-hero", "Escribir por WhatsApp")
+            + "\n"
             '          <a class="btn btn--ghost" href="#formulario">Usar el formulario</a>'
         ),
+    )
+    wa_card = wa_anchor(
+        site, wa_msg, "btn btn--wa btn--block", "contacto", esc(site.get("whatsappDisplay", ""))
     )
 
     info = """<section class="section" id="formulario" aria-labelledby="contacto-title">
@@ -1154,7 +1298,7 @@ def contact_body(ctx):
         <p class="section-lede">El canal más rápido es WhatsApp. Si prefieres escribir con calma, usa el formulario y llegará la misma información.</p>
         <div class="form-card mt-2">
           <p class="eyebrow">WhatsApp</p>
-          <p class="mb-0"><a class="btn btn--wa btn--block" data-wa="Hola Arqtwan, quiero información sobre un proyecto." data-wa-origen="contacto" href="#">{phone}</a></p>
+          <p class="mb-0">{wa_card}</p>
           <ul class="checklist mt-2">
             <li><strong>Horario:</strong> {hours}</li>
             <li><strong>Cobertura:</strong> {area}</li>
@@ -1173,6 +1317,7 @@ def contact_body(ctx):
         hours=esc(site.get("hours", "")),
         area=esc(site.get("serviceArea", "")),
         form=quote_form(ctx),
+        wa_card=wa_card,
     )
 
     return "\n\n".join(
@@ -1428,7 +1573,7 @@ def breadcrumb_node(site, pairs):
                 "@type": "ListItem",
                 "position": i,
                 "name": label,
-                "item": base + "/" + url.lstrip("/") if url else base + "/",
+                "item": abs_url(site, url) if url else base + "/",
             }
             for i, (label, url) in enumerate(pairs, start=1)
         ],
@@ -1513,6 +1658,16 @@ def build():
     base = (site.get("url") or "https://arqtwan.com").rstrip("/")
 
     print("Generando paginas…")
+
+    phone = re.sub(r"[^\d]", "", site.get("whatsapp", ""))
+    if re.fullmatch(r"57\d{10}", phone):
+        print("WhatsApp de destino: +{0}".format(phone))
+    else:
+        print(
+            "AVISO: el WhatsApp configurado no tiene el formato 57XXXXXXXXXX: {0}".format(
+                phone or "(vacio)"
+            )
+        )
 
     home_jsonld = {
         "@context": "https://schema.org",

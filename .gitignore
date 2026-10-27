@@ -1,6 +1,7 @@
 # Artefactos locales (no se suben al repositorio)
 _site/
 _publicar/
+_publicar_codigo/
 .tmp_review/
 .tmp_frames/
 .tmp_*.py
@@ -11,6 +12,10 @@ __pycache__/
 
 # Copias de seguridad del editor local
 backup/
+
+# Documentos internos: nunca al repositorio publico
+/OPORTUNIDADES.md
+/PUBLICAR-CODIGO.txt
 
 # Paginas generadas: se reconstruyen en cada publicacion
 /index.html
