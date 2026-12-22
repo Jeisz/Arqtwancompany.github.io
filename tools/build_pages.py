@@ -25,6 +25,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "data" / "content.js"
+GUIDES_FILE = ROOT / "data" / "guides.json"
 OUT_DIR = None
 
 BRAND_FALLBACK = "Arqtwan"
@@ -52,6 +53,13 @@ def load_content():
     raw = re.sub(r"^[\s\S]*?window\.ARQTWAN\s*=\s*", "", raw)
     raw = re.sub(r";\s*$", "", raw.strip())
     return json.loads(raw)
+
+
+def load_guides():
+    """Guias informativas. Viven aparte de content.js para no cargarlas en el navegador."""
+    if not GUIDES_FILE.exists():
+        return []
+    return json.loads(GUIDES_FILE.read_text(encoding="utf-8"))
 
 
 def esc(value):
@@ -279,6 +287,19 @@ def header(ctx):
         for s in services
     )
 
+    local_links = "\n".join(
+        '          <li><a href="{rel}zonas/{slug}.html">{name}<small>{short}</small></a></li>'.format(
+            rel=rel, slug=z["slug"], name=esc(z["name"]), short=esc(z.get("place", ""))
+        )
+        for z in ctx.get("zones") or []
+    )
+    local_links += "".join(
+        '\n          <li><a href="{rel}guias/{slug}.html">{name}<small>Guía</small></a></li>'.format(
+            rel=rel, slug=g["slug"], name=esc(g["name"])
+        )
+        for g in ctx.get("guides") or []
+    )
+
     return """<header class="site-header" data-header>
   <div class="header-inner">
     <a class="brand" href="{rel}index.html" aria-label="Arqtwan · inicio">
@@ -295,6 +316,12 @@ def header(ctx):
 {submenu}
           </ul>
         </li>
+        <li class="nav-item--menu" data-submenu>
+          <button class="nav-link nav-toggle-menu" type="button" aria-expanded="false" aria-controls="menu-zonas">Zonas y guías</button>
+          <ul class="nav-submenu" id="menu-zonas">
+{local_links}
+          </ul>
+        </li>
         <li><a class="nav-link" href="{rel}proyectos.html"{c_proy}>Proyectos</a></li>
         <li><a class="nav-link" href="{rel}contacto.html"{c_cont}>Contacto</a></li>
       </ul>
@@ -308,6 +335,7 @@ def header(ctx):
         rel=rel,
         mark=brand_mark(rel),
         submenu=submenu,
+        local_links=local_links,
         c_home=curr("home"),
         c_proy=curr("proyectos"),
         c_cont=curr("contacto"),
@@ -319,7 +347,7 @@ def footer(ctx):
     site = ctx["site"]
     rel = ctx["rel"]
     phone = site.get("whatsappDisplay", "")
-    wa_msg = wa_text(site)
+    wa_msg = ctx.get("wa_message") or wa_text(site)
     href = wa_link(site, wa_msg)
 
     service_links = "\n".join(
@@ -393,7 +421,7 @@ def footer(ctx):
 
 
 def floats(ctx):
-    wa_msg = wa_text(ctx["site"])
+    wa_msg = ctx.get("wa_message") or wa_text(ctx["site"])
     wa_href = wa_link(ctx["site"], wa_msg)
     return """
 <a class="wa-float" data-wa="{wa_msg}" data-wa-origen="flotante" href="{wa}" target="_blank" rel="noopener" aria-label="Escribir a Arqtwan por WhatsApp">
@@ -656,7 +684,16 @@ def faq_section(ctx, items, title="Preguntas frecuentes", lede=None, section_cla
     )
 
 
-def cta_band(ctx, title="¿Tienes un predio, un plano o una idea?", text=None, slug=None):
+def quote_url(ctx, city="", service=""):
+    """Enlace al formulario con ciudad y servicio ya elegidos."""
+    from urllib.parse import urlencode
+
+    query = urlencode({k: v for k, v in (("ciudad", city), ("servicio", service)) if v})
+    return ctx["rel"] + "contacto.html" + ("?" + query if query else "") + "#formulario"
+
+
+def cta_band(ctx, title="¿Tienes un predio, un plano o una idea?", text=None, slug=None,
+             form_href=None):
     rel = ctx["rel"]
     site = ctx["site"]
     text = text or (
@@ -664,7 +701,13 @@ def cta_band(ctx, title="¿Tienes un predio, un plano o una idea?", text=None, s
         "sin compromiso y sin tecnicismos innecesarios."
     )
     wa_label = "Cotizar por WhatsApp" if slug == "licencias" else "WhatsApp"
-    wa_btn = wa_anchor(site, wa_text(site, slug), "btn btn--light", "cta", wa_label)
+    wa_btn = wa_anchor(
+        site,
+        ctx.get("wa_message") or wa_text(site, slug),
+        "btn btn--light",
+        "cta",
+        wa_label,
+    )
     return """<section class="cta-band" aria-labelledby="cta-title">
   <div class="container">
     <div class="cta-band__inner">
@@ -673,12 +716,17 @@ def cta_band(ctx, title="¿Tienes un predio, un plano o una idea?", text=None, s
         <p>{text}</p>
       </div>
       <div class="cta-band__actions reveal">
-        <a class="btn btn--primary" href="{rel}contacto.html">Cotizar proyecto</a>
+        <a class="btn btn--primary" href="{form_href}">Cotizar proyecto</a>
         {wa_btn}
       </div>
     </div>
   </div>
-</section>""".format(title=esc(title), text=esc(text), rel=rel, wa_btn=wa_btn)
+</section>""".format(
+        title=esc(title),
+        text=esc(text),
+        form_href=esc(form_href or rel + "contacto.html"),
+        wa_btn=wa_btn,
+    )
 
 
 def quote_form(ctx, dark=False):
@@ -757,6 +805,201 @@ HOME_FAQ = [
 ]
 
 
+def short_form(ctx, city, service=""):
+    """Formulario corto para paginas locales: la ciudad ya se conoce."""
+    options = "\n".join(
+        '          <option value="{n}"{sel}>{n}</option>'.format(
+            n=esc(s["name"]), sel=" selected" if s["slug"] == service else ""
+        )
+        for s in ctx["services"]
+    )
+    return """<form class="form-card" data-quote-form>
+  <div class="form">
+    <input type="hidden" name="ciudad" value="{city}">
+    <div class="form__row">
+      <div class="field">
+        <label for="qf-nombre">Nombre <span class="req">*</span></label>
+        <input class="input" id="qf-nombre" name="nombre" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="qf-telefono">WhatsApp <span class="req">*</span></label>
+        <input class="input" id="qf-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required>
+      </div>
+    </div>
+    <div class="field">
+      <label for="qf-servicio">¿Qué necesitas?</label>
+      <select class="select" id="qf-servicio" name="servicio">
+          <option value="">Aún no lo sé</option>
+{options}
+      </select>
+    </div>
+    <div class="field">
+      <label for="qf-mensaje">Barrio y qué quieres hacer</label>
+      <textarea class="textarea" id="qf-mensaje" name="mensaje" placeholder="Ejemplo: casa de un piso, quiero construir el segundo, unos 60 m²"></textarea>
+    </div>
+    <div class="field field--consent">
+      <label for="qf-acepto">
+        <input type="checkbox" id="qf-acepto" name="acepto" required>
+        Acepto que mis datos se usen únicamente para responder esta solicitud. <a href="{rel}privacidad.html">Política de privacidad</a>.
+      </label>
+    </div>
+    <button class="btn btn--primary btn--block" type="submit">Enviar por WhatsApp</button>
+    <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+    <a class="link-arrow" data-form-fallback href="#" hidden>Abrir WhatsApp manualmente</a>
+    <p class="form__note">Se abre WhatsApp con tu solicitud escrita y tú decides enviarla. Este sitio no guarda tus datos.</p>
+  </div>
+</form>""".format(city=esc(city), options=options, rel=ctx["rel"])
+
+
+def local_form_section(ctx, city, service=""):
+    return """<section class="section section--paper" aria-labelledby="cotiza-title">
+  <div class="container">
+    <div class="split">
+      <div class="reveal">
+        <p class="eyebrow">Cotización en {city}</p>
+        <h2 id="cotiza-title">Cuéntanos de tu predio en {city}</h2>
+        <p class="section-lede">Con el barrio y lo que quieres hacer ya podemos decirte qué revisar primero.</p>
+        <ul class="checklist mt-2">
+          <li>Respuesta por WhatsApp en horario hábil, normalmente el mismo día.</li>
+          <li>Si tu caso todavía no es viable, te lo decimos antes de cobrarte un diseño.</li>
+          <li>Propuesta con alcance, entregables y valores por escrito.</li>
+        </ul>
+        <p class="mt-2">¿Prefieres escribir directo? Envía fotos de la fachada y de la cubierta: ayudan mucho.</p>
+        {wa}
+      </div>
+      <div class="reveal" id="cotizar">
+        {form}
+      </div>
+    </div>
+  </div>
+</section>""".format(
+        city=esc(city),
+        wa=wa_anchor(
+            ctx["site"],
+            ctx.get("wa_message") or wa_text(ctx["site"]),
+            "btn btn--wa",
+            "formulario-local",
+            "Escribir por WhatsApp",
+        ),
+        form=short_form(ctx, city, service),
+    )
+
+
+def guides_section(ctx, guides, eyebrow, title, lede="", paper=False):
+    if not guides:
+        return ""
+    rows = "\n".join(
+        '      <a class="service-index__row service-index__row--case" href="{rel}guias/{slug}.html">'
+        "<span>{idx:02d}</span><div><strong>{card}</strong>"
+        "<small>{text}</small></div></a>".format(
+            rel=ctx["rel"],
+            slug=g["slug"],
+            idx=i,
+            card=esc(g["card"]),
+            text=esc(g["cardText"]),
+        )
+        for i, g in enumerate(guides, start=1)
+    )
+    return """<section class="section{cls}" aria-labelledby="guias-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 id="guias-title">{title}</h2>{lede}
+    </div>
+    <div class="service-index">
+{rows}
+    </div>
+  </div>
+</section>""".format(
+        cls=" section--paper" if paper else "",
+        eyebrow=esc(eyebrow),
+        title=esc(title),
+        lede='\n      <p class="section-lede">{0}</p>'.format(esc(lede)) if lede else "",
+        rows=rows,
+    )
+
+
+GUIDES_DATE = "2026-12-22"
+
+GUIDE_SOURCES = {
+    "acuerdo29": (
+        "Alcaldía de Soacha: Acuerdo 29 de 2026, Plan de Ordenamiento Territorial",
+        "https://www.alcaldiasoacha.gov.co/Transparencia/POT%20Propuesta%20Actualizacin/POT%20Propuesta%20Actualizaci%C3%B3n/Acuerdo%2029%20de%202026%20POT-Soacha/ACUERDO%20No.%200029%20DE%202026%20POT%20SOACHA.pdf",
+    ),
+    "decreto1448": (
+        "Ministerio de Vivienda: Decreto 1448 de 2026",
+        "https://minvivienda.gov.co/sites/default/files/normativa/decreto-no.-1448-del-28-de-septiembre-de-2026.pdf",
+    ),
+    "decreto1077": (
+        "Decreto 1077 de 2015: trámite y plazos de licencias",
+        "https://www.cancilleria.gov.co/sites/default/files/Normograma/docs/decreto_1077_2015_pr032.htm",
+    ),
+    "minvivienda": (
+        "Ministerio de Vivienda: concepto sobre reconocimiento de edificaciones",
+        "https://www.minvivienda.gov.co/sites/default/files/conceptos_juridicos/2022ee0076569_td.pdf",
+    ),
+    "curaduria1": ("Curaduría Urbana 1 de Soacha", "https://curaduria1soacha.com/tramites/"),
+    "curaduria2": ("Curaduría Urbana 2 de Soacha", "https://cu2soacha.com/"),
+}
+
+
+def guide_body(ctx, g, zone):
+    rel = ctx["rel"]
+    site = ctx["site"]
+    name = zone["name"]
+    actions = wa_anchor(
+        site, g["waMessage"], "btn btn--primary", "guia-" + g["slug"], "Consultar mi caso"
+    ) + '\n          <a class="btn btn--ghost" href="#cotizar">Usar el formulario</a>'
+    hero = page_hero(
+        ctx,
+        [
+            ("Inicio", rel + "index.html"),
+            (name, rel + "zonas/" + zone["slug"] + ".html"),
+            (g["name"], ""),
+        ],
+        "Guía para propietarios · " + name,
+        g["h1"],
+        g["lede"],
+        actions=actions,
+    )
+    blocks = [
+        zone_block_section({"slug": "guia"}, i, block)
+        for i, block in enumerate(g["blocks"], start=1)
+    ]
+    sources = "\n".join(
+        '        <li><a href="{0}" target="_blank" rel="noopener">{1}</a></li>'.format(
+            esc(GUIDE_SOURCES[key][1]), esc(GUIDE_SOURCES[key][0])
+        )
+        for key in g["sources"]
+    )
+    import datetime
+
+    note = """<section class="section" aria-labelledby="fuentes-title">
+  <div class="container container--narrow">
+    <div class="prose">
+      <h2 id="fuentes-title">Fuentes y alcance de esta guía</h2>
+      <ul class="source-list">
+{sources}
+      </ul>
+      <p class="plate-note">Revisada el {date}. Es información general: la norma aplicable a tu predio se confirma con su ubicación exacta y la decisión corresponde a la autoridad competente.</p>
+    </div>
+  </div>
+</section>""".format(
+        sources=sources, date=fecha_larga(datetime.date.fromisoformat(GUIDES_DATE))
+    )
+    others = [x for x in ctx["guides"] if x["slug"] != g["slug"] and x["zone"] == g["zone"]]
+    return "\n\n".join(
+        [hero]
+        + blocks
+        + [
+            local_form_section(ctx, name, g["service"]),
+            faq_section(ctx, g["faq"]),
+            guides_section(ctx, others, "Seguir leyendo", "Otras guías para " + name),
+            note,
+        ]
+    )
+
+
 def form_section(ctx):
     return """<section class="section section--paper" id="cotizar" aria-labelledby="cotiza-title">
   <div class="container">
@@ -784,6 +1027,13 @@ def home_body(ctx):
         hero_home(ctx),
         services_section(ctx),
         zones_section(ctx),
+        guides_section(
+            ctx,
+            ctx["guides"],
+            "Guías para propietarios",
+            "¿Tu casa está en Soacha?",
+            "Soacha estrenó plan de ordenamiento en 2026. Empieza por la pregunta que más se parece a tu caso.",
+        ),
         split_section(ctx),
         process_section(ctx),
         faq_section(ctx, HOME_FAQ),
@@ -876,14 +1126,14 @@ def zones_section(ctx, lede=None, title="Dónde atendemos", service=None):
     if lede is None:
         if service:
             lede = (
-                "Revisamos casos de {0} en predios de Bosa y Soacha, y atendemos proyectos "
+                "Revisamos casos de {0} en predios de Soacha y Bosa, y atendemos proyectos "
                 "en Bogotá y otras zonas del país según la logística de cada obra.".format(
                     str(service).lower()
                 )
             )
         else:
             lede = (
-                "Priorizamos Bosa (Bogotá D.C.) y Soacha (Cundinamarca). Si tu predio está "
+                "Priorizamos Soacha (Cundinamarca) y Bosa (Bogotá D.C.). Si tu predio está "
                 "en otra zona de Bogotá o del país, escríbenos y confirmamos la viabilidad "
                 "de acompañarte."
             )
@@ -986,11 +1236,13 @@ def zone_related(ctx, z):
 def zone_body(ctx, z):
     rel = ctx["rel"]
     name = z["name"]
-    actions = (
-        '          <a class="btn btn--primary" href="{rel}contacto.html">Cotizar en {name}</a>\n'
-        '          <a class="btn btn--ghost" data-wa="{msg}" data-wa-origen="zona-{slug}" '
-        'href="#">Preguntar por WhatsApp</a>'
-    ).format(rel=rel, name=esc(name), msg=esc(z.get("waMessage", "")), slug=esc(z["slug"]))
+    actions = wa_anchor(
+        ctx["site"],
+        z.get("waMessage") or wa_text(ctx["site"]),
+        "btn btn--primary",
+        "zona-" + z["slug"],
+        "Cotizar por WhatsApp",
+    ) + '\n          <a class="btn btn--ghost" href="#cotizar">Usar el formulario</a>'
 
     hero = page_hero(
         ctx,
@@ -1025,7 +1277,18 @@ def zone_body(ctx, z):
         for i, block in enumerate(z.get("blocks") or [], start=1)
     )
 
-    parts = [hero, intro]
+    parts = [
+        hero,
+        guides_section(
+            ctx,
+            [g for g in ctx["guides"] if g["zone"] == z["slug"]],
+            "Empieza aquí",
+            "¿Cuál se parece a tu caso?",
+            "Respuestas claras con la norma vigente en " + name + ".",
+            paper=True,
+        ),
+        intro,
+    ]
     if blocks:
         parts.append(blocks)
     parts.append(zone_related(ctx, z))
@@ -1038,14 +1301,7 @@ def zone_body(ctx, z):
                 lede="Dudas concretas de quienes construyen, amplían o tramitan en la zona.",
             )
         )
-    parts.append(
-        cta_band(
-            ctx,
-            "¿Tu predio está en {0}?".format(name),
-            "Envíanos la dirección exacta, el estado del predio y qué quieres hacer. "
-            "Te decimos qué se puede tramitar y qué revisar primero.",
-        )
-    )
+    parts.append(local_form_section(ctx, name))
     return "\n\n".join(parts)
 
 
@@ -1054,6 +1310,7 @@ def service_body(ctx, s):
     name = s["name"]
     mensaje = wa_text(ctx["site"], s["slug"], s)
     origin = "servicio-" + s["slug"]
+    form_href = esc(quote_url(ctx, service=name))
     if s["slug"] == "licencias":
         # CTA principal directo a WhatsApp: el cliente llega con el caso escrito
         # y la asesora comercial cierra la cita sin pasos intermedios.
@@ -1064,9 +1321,9 @@ def service_body(ctx, s):
             origin,
             "Cotizar por WhatsApp",
         ) + (
-            '\n          <a class="btn btn--ghost" href="{rel}contacto.html">'
+            '\n          <a class="btn btn--ghost" href="{href}">'
             "Usar el formulario</a>"
-        ).format(rel=rel)
+        ).format(href=form_href)
         block_cta = wa_anchor(
             ctx["site"],
             mensaje,
@@ -1076,15 +1333,15 @@ def service_body(ctx, s):
         )
     else:
         actions = (
-            '          <a class="btn btn--primary" href="{rel}contacto.html">'
+            '          <a class="btn btn--primary" href="{href}">'
             "Cotizar este servicio</a>\n          "
-        ).format(rel=rel) + wa_anchor(
+        ).format(href=form_href) + wa_anchor(
             ctx["site"], mensaje, "btn btn--ghost", origin, "Preguntar por WhatsApp"
         )
         block_cta = (
-            '<a class="btn btn--primary btn--block mt-2" href="{rel}contacto.html">'
+            '<a class="btn btn--primary btn--block mt-2" href="{href}">'
             "Solicitar cotización</a>"
-        ).format(rel=rel)
+        ).format(href=form_href)
 
     bullets = "\n".join(
         "          <li>{}</li>".format(esc(b)) for b in s.get("bullets", [])
@@ -1171,6 +1428,7 @@ def service_body(ctx, s):
                 "Escríbenos con la ubicación del predio y el estado actual del proyecto. "
                 "Te decimos con claridad qué se puede hacer y qué hace falta.",
                 slug=s["slug"],
+                form_href=quote_url(ctx, service=name),
             ),
         ]
     )
@@ -1620,7 +1878,7 @@ def fecha_larga(d):
 
 
 def make_ctx(data, path, current, title, description, jsonld=None, image=None,
-             og_type="website", robots=None, preload_image=None):
+             og_type="website", robots=None, preload_image=None, wa_message=None):
     import datetime
 
     today = datetime.date.today()
@@ -1629,6 +1887,8 @@ def make_ctx(data, path, current, title, description, jsonld=None, image=None,
         "services": data["services"],
         "zones": data.get("zones", []),
         "projects": data.get("projects", []),
+        "guides": data.get("guides", []),
+        "wa_message": wa_message,
         "path": path,
         "rel": "../" * path.count("/"),
         "current": current,
@@ -1653,6 +1913,7 @@ def write(path, content):
 
 def build():
     data = load_content()
+    data["guides"] = load_guides()
     site = data["site"]
     services = data["services"]
     base = (site.get("url") or "https://arqtwan.com").rstrip("/")
@@ -1757,8 +2018,51 @@ def build():
             zone_title,
             zone_description,
             jsonld={"@context": "https://schema.org", "@graph": graph},
+            wa_message=z.get("waMessage"),
         )
         write(path, page(ctx, zone_body(ctx, z)))
+
+    zones_by_slug = {z["slug"]: z for z in data.get("zones", [])}
+    for g in data["guides"]:
+        zone = zones_by_slug[g["zone"]]
+        path = "guias/" + g["slug"] + ".html"
+        crumbs = [
+            ("Inicio", base + "/"),
+            (zone["name"], base + "/zonas/" + zone["slug"] + ".html"),
+            (g["name"], base + "/" + path),
+        ]
+        ctx = make_ctx(
+            data,
+            path,
+            "guias",
+            g["metaTitle"],
+            g["metaDescription"],
+            jsonld={
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "Article",
+                        "@id": base + "/" + path + "#article",
+                        "headline": g["h1"],
+                        "description": g["metaDescription"],
+                        "mainEntityOfPage": base + "/" + path,
+                        "image": abs_url(site, site.get("ogImage", "")),
+                        "datePublished": GUIDES_DATE,
+                        "dateModified": GUIDES_DATE,
+                        "inLanguage": "es-CO",
+                        "author": {"@id": base + "/#organization"},
+                        "publisher": {"@id": base + "/#organization"},
+                        "about": {"@type": "City", "name": zone["name"]},
+                    },
+                    org_node(site),
+                    breadcrumb_node(site, crumbs),
+                    faq_node(g["faq"]),
+                ],
+            },
+            og_type="article",
+            wa_message=g["waMessage"],
+        )
+        write(path, page(ctx, guide_body(ctx, g, zone)))
 
     proyectos_title, proyectos_description = seo_for(
         data,
@@ -1875,6 +2179,7 @@ def build():
     urls = (
         [""]
         + ["zonas/" + z["slug"] + ".html" for z in data.get("zones", [])]
+        + ["guias/" + g["slug"] + ".html" for g in data["guides"]]
         + ["proyectos.html", "contacto.html", "privacidad.html"]
         + ["servicios/" + s["slug"] + ".html" for s in services]
     )
@@ -1890,7 +2195,7 @@ def build():
             else (
                 "0.9"
                 if u.startswith("servicios/")
-                else ("0.8" if u.startswith("zonas/") else "0.7")
+                else ("0.8" if u.startswith(("zonas/", "guias/")) else "0.7")
             ),
         )
         for u in urls

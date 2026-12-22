@@ -1304,6 +1304,23 @@ strong {
   padding-right: 2.2rem;
 }
 
+.field--consent label {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.source-list {
+  padding-left: 1.2rem;
+  font-size: 0.92rem;
+}
+
+.source-list a {
+  overflow-wrap: anywhere;
+}
+
 .form__note {
   font-size: 0.76rem;
   color: var(--text-mute);
@@ -1922,6 +1939,20 @@ body.has-float .back-to-top {
 }
 
 /* ---------- 12. Adaptacion ---------- */
+@media (min-width: 981px) and (max-width: 1120px) {
+  .site-header .brand-text span {
+    display: none;
+  }
+
+  .nav-link {
+    padding-inline: 0.55rem;
+  }
+
+  .header-cta {
+    padding-inline: 0.9rem;
+  }
+}
+
 @media (max-width: 1120px) {
   .service-grid,
   .work-grid {
@@ -2071,12 +2102,8 @@ body.has-float .back-to-top {
     display: none;
   }
 
-  .wa-float span {
-    display: none;
-  }
-
-  .wa-float {
-    padding: 0.85rem;
+  .service-index__row--case small {
+    display: block;
   }
 
   .footer-bottom {

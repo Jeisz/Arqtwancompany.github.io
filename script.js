@@ -237,9 +237,26 @@
   }
 
   /* ---------- Formulario de cotizacion ---------- */
+  /* Rellena ciudad y servicio cuando el enlace los trae (?ciudad=…&servicio=…) */
+  function prefillForm(form) {
+    if (!window.URLSearchParams) return;
+    var params = new URLSearchParams(window.location.search);
+    var city = form.elements.namedItem("ciudad");
+    var service = form.elements.namedItem("servicio");
+    if (city && !city.value && params.get("ciudad")) {
+      city.value = params.get("ciudad").slice(0, 60);
+    }
+    if (service && params.get("servicio")) {
+      Array.prototype.forEach.call(service.options, function (option) {
+        if (option.value === params.get("servicio")) service.value = option.value;
+      });
+    }
+  }
+
   function initForms() {
     $$("[data-quote-form]").forEach(function (form) {
       var status = $("[data-form-status]", form);
+      prefillForm(form);
 
       function setError(field, hasError) {
         if (!field) return;
@@ -314,7 +331,9 @@
         );
 
         track("form_submit", {
-          servicio: service && service.value ? service.value : "sin_definir"
+          servicio: service && service.value ? service.value : "sin_definir",
+          ciudad: city && city.value ? city.value : "sin_definir",
+          pagina: window.location.pathname
         });
 
         window.open(url, "_blank", "noopener");

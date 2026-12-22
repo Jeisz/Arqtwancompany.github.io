@@ -519,6 +519,87 @@ window.ARQTWAN = {
   ],
   "zones": [
     {
+      "slug": "soacha",
+      "name": "Soacha",
+      "place": "Cundinamarca",
+      "kicker": "Cobertura · Cundinamarca",
+      "h1": "Licencias, segundos pisos y construcción en Soacha",
+      "lede": "Te ayudamos a ampliar, construir o poner en regla tu casa en Soacha. El municipio estrenó plan de ordenamiento en 2026: revisamos qué permite en tu predio antes de que gastes en planos.",
+      "summary": "Licencias, segundos pisos, casas sin licencia y obra nueva en Soacha, Cundinamarca.",
+      "metaTitle": "Licencias y segundos pisos en Soacha | Arqtwan",
+      "metaDescription": "Licencias de construcción, segundos pisos y reconocimiento de casas sin licencia en Soacha. Revisamos tu predio con el nuevo POT 2026. Cotiza por WhatsApp.",
+      "plate": "assets/img/plate-construccion.svg",
+      "alt": "Lámina técnica ilustrativa de Arqtwan sobre construcción y procesos de obra",
+      "note": "La imagen de esta página es una lámina ilustrativa de Arqtwan y no corresponde a un proyecto ejecutado en el municipio.",
+      "waMessage": "Hola Arqtwan, tengo un predio en Soacha.\n- Barrio: \n- Qué quiero hacer (segundo piso / licencia / casa sin licencia / construir): \n- Área aproximada: ___ m²\n- ¿Tiene planos o licencia?: ",
+      "intro": [
+        "Soacha es un municipio de Cundinamarca conurbado con Bogotá: limita con Bosa, Kennedy y Ciudad Bolívar. Su crecimiento ha sido rápido y por etapas, con barrios consolidados en distintos momentos y predios donde convive lo construido hace años con lo que se sigue construyendo.",
+        "La confusión más costosa que encontramos es normativa: una casa a dos cuadras del límite con Bosa puede estar en Soacha y regirse por el ordenamiento municipal. Antes de prometer áreas, usos o alturas, verificamos en qué municipio está el predio y qué norma le aplica."
+      ],
+      "blocks": [
+        {
+          "title": "La norma que aplica es la de Soacha, no la de Bogotá",
+          "text": "El ordenamiento del municipio define qué se puede construir en cada sector: usos, ocupación, alturas y tratamientos. Desde 2026 rige un plan nuevo, el Acuerdo 29, que reemplazó al del año 2000. Las licencias se tramitan ante las curadurías urbanas de Soacha, no ante las de Bogotá. Confirmar municipio y sector con la dirección exacta es el primer paso, incluso cuando el nombre del barrio suena bogotano."
+        },
+        {
+          "title": "Legalización, reconocimiento y licencia no son lo mismo",
+          "text": "Estos tres términos se usan como sinónimos y no lo son. Confundirlos hace que se pague por el trámite equivocado:",
+          "items": [
+            "Legalización urbanística: proceso ante la autoridad municipal para sectores originados en desarrollo informal. No la decide un arquitecto ni un particular, y no se puede prometer.",
+            "Reconocimiento de edificación: regulariza lo que ya se construyó sin licencia, cuando el barrio está legalizado, el uso está permitido y se cumplen las condiciones de la ley.",
+            "Licencia de construcción: autoriza obra nueva, ampliación, adecuación o demolición antes de ejecutarla."
+          ]
+        },
+        {
+          "title": "Trámites frecuentes en Soacha",
+          "text": "La mayoría de los proyectos que llegan de Soacha entran en una de estas categorías:",
+          "items": [
+            "Reconocimiento de vivienda construida por etapas.",
+            "Ampliación o segundo piso sobre construcciones existentes.",
+            "Obra nueva en lote propio, con estudio de suelos y diseño estructural.",
+            "Cambio de uso para poner un negocio en la primera planta.",
+            "Cerramientos y obras menores de adecuación."
+          ]
+        },
+        {
+          "title": "Construir sin licencia: qué se arriesga",
+          "text": "Una construcción sin licencia puede generar medidas de control urbanístico, dificultades para vender o hipotecar el inmueble y diferencias entre el área construida y la que figura en escritura y catastro. Regularizar tiene costo, pero suele ser más económico que corregir una obra terminada o negociar un inmueble con problemas documentales."
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Se puede legalizar una vivienda construida sin licencia en Soacha?",
+          "a": "El camino habitual es el reconocimiento de edificación, siempre que el barrio esté legalizado y el uso esté permitido. Para viviendas de interés social en asentamientos legalizados, el POT prevé que lo apruebe la Secretaría de Planeación sin costo para el solicitante. Si el barrio no está legalizado, primero se surte esa ruta municipal."
+        },
+        {
+          "q": "¿Cuántos pisos puedo construir en Soacha?",
+          "a": "Depende del tratamiento urbanístico del predio. En barrios legalizados con mejoramiento integral el máximo es de 4 pisos; en consolidación la altura básica es de 3 cuando no hay aislamientos laterales. También hay que comprobar que la estructura de la casa lo soporte."
+        },
+        {
+          "q": "¿Cuánto cuesta un plano para licencia en Soacha?",
+          "a": "Depende del área, del tipo de intervención, del estado del expediente y de si hace falta estudio de suelos o refuerzo estructural. Después de revisar el predio entregamos una propuesta con alcance y valores por escrito."
+        },
+        {
+          "q": "¿Necesito estudio de suelos para un segundo piso?",
+          "a": "En la mayoría de los casos sí, sobre todo cuando se agrega carga de forma significativa o no hay información de la cimentación existente. También puede requerirse refuerzo estructural. Es una inversión que evita patologías mucho más costosas después."
+        },
+        {
+          "q": "¿Atienden veredas o zona rural de Soacha?",
+          "a": "Escríbenos con la ubicación exacta del predio. Confirmamos la viabilidad técnica y la logística de visita antes de cualquier compromiso; no afirmamos cobertura que no podamos sostener."
+        }
+      ],
+      "links": [
+        "licencias",
+        "ampliacion",
+        "construccion",
+        "arquitectura",
+        "estructural"
+      ],
+      "nearby": [
+        "bosa"
+      ]
+    },
+    {
       "slug": "bosa",
       "name": "Bosa",
       "place": "Localidad 7 · Bogotá D.C.",
@@ -586,77 +667,15 @@ window.ARQTWAN = {
           "a": "No publicamos una sede física en la localidad. Atendemos con visitas al predio y trabajo documental, y coordinamos las reuniones en el sitio del proyecto o de forma remota."
         }
       ],
-      "links": ["licencias", "estructural", "ampliacion", "construccion"],
-      "nearby": ["soacha"]
-    },
-    {
-      "slug": "soacha",
-      "name": "Soacha",
-      "place": "Cundinamarca",
-      "kicker": "Cobertura · Cundinamarca",
-      "h1": "Arquitectura, licencias y construcción en Soacha",
-      "lede": "Acompañamos proyectos en Soacha, Cundinamarca: licencias, reconocimiento de edificación, ampliaciones y obra nueva. La norma que aplica es la del municipio, no la de Bogotá, y eso se revisa primero.",
-      "summary": "Licencias, reconocimiento de edificación y obra nueva en Soacha, Cundinamarca.",
-      "metaTitle": "Licencias y construcción en Soacha | Arqtwan",
-      "metaDescription": "Licencias, reconocimiento de edificación, legalización de viviendas y obra nueva en Soacha, Cundinamarca. Norma municipal revisada antes de proyectar.",
-      "plate": "assets/img/plate-construccion.svg",
-      "alt": "Lámina técnica ilustrativa de Arqtwan sobre construcción y procesos de obra",
-      "note": "La imagen de esta página es una lámina ilustrativa de Arqtwan y no corresponde a un proyecto ejecutado en el municipio.",
-      "waMessage": "Hola Arqtwan, tengo un predio en Soacha y quiero revisar qué se puede hacer.",
-      "intro": [
-        "Soacha es un municipio de Cundinamarca conurbado con Bogotá: limita con Bosa, Kennedy y Ciudad Bolívar. Su crecimiento ha sido rápido y por etapas, con barrios consolidados en distintos momentos y predios donde convive lo construido hace años con lo que se sigue construyendo.",
-        "La confusión más costosa que encontramos es normativa: una casa a dos cuadras del límite con Bosa puede estar en Soacha y regirse por el ordenamiento municipal. Antes de prometer áreas, usos o alturas, verificamos en qué municipio está el predio y qué norma le aplica."
+      "links": [
+        "licencias",
+        "estructural",
+        "ampliacion",
+        "construccion"
       ],
-      "blocks": [
-        {
-          "title": "La norma que aplica es la de Soacha, no la de Bogotá",
-          "text": "El ordenamiento del municipio define qué se puede construir en cada sector: usos, ocupación, alturas y tratamientos. El trámite se radica ante la autoridad municipal competente, no ante la curaduría de Bogotá. Confirmar municipio y sector con la dirección exacta es el primer paso, incluso cuando la nomenclatura o el nombre del barrio suenan bogotanos."
-        },
-        {
-          "title": "Legalización, reconocimiento y licencia no son lo mismo",
-          "text": "Estos tres términos se usan como sinónimos y no lo son. Confundirlos hace que se pague por el trámite equivocado:",
-          "items": [
-            "Legalización urbanística: proceso ante la autoridad municipal para sectores originados en desarrollo informal. No la decide un arquitecto ni un particular, y no se puede prometer.",
-            "Reconocimiento de edificación: regulariza lo que ya se construyó sin licencia, cuando el sector está legalizado y la edificación cumple la norma.",
-            "Licencia de construcción: autoriza obra nueva, ampliación, adecuación o demolición antes de ejecutarla."
-          ]
-        },
-        {
-          "title": "Trámites frecuentes en Soacha",
-          "text": "La mayoría de los proyectos que llegan de Soacha entran en una de estas categorías:",
-          "items": [
-            "Reconocimiento de vivienda construida por etapas.",
-            "Ampliación o segundo piso sobre construcciones existentes.",
-            "Obra nueva en lote propio, con estudio de suelos y diseño estructural.",
-            "Cambio de uso para poner un negocio en la primera planta.",
-            "Cerramientos y obras menores de adecuación."
-          ]
-        },
-        {
-          "title": "Construir sin licencia: qué se arriesga",
-          "text": "Una construcción sin licencia puede generar medidas de control urbanístico, dificultades para vender o hipotecar el inmueble y diferencias entre el área construida y la que figura en escritura y catastro. Regularizar tiene costo, pero suele ser más económico que corregir una obra terminada o negociar un inmueble con problemas documentales."
-        }
-      ],
-      "faq": [
-        {
-          "q": "¿Se puede legalizar una vivienda construida sin licencia en Soacha?",
-          "a": "El camino habitual es el reconocimiento de edificación, siempre que el sector esté legalizado y la construcción cumpla la norma. Si el barrio está en proceso de legalización urbanística, primero se surte esa ruta municipal. Revisamos el caso concreto antes de prometer un resultado."
-        },
-        {
-          "q": "¿Cuánto cuesta un plano para licencia en Soacha?",
-          "a": "Depende del área, del tipo de intervención, del estado del expediente y de si hace falta estudio de suelos o refuerzo estructural. Después de revisar el predio entregamos una propuesta con alcance y valores por escrito."
-        },
-        {
-          "q": "¿Necesito estudio de suelos para un segundo piso?",
-          "a": "En la mayoría de los casos sí, sobre todo cuando se agrega carga de forma significativa o no hay información de la cimentación existente. También puede requerirse refuerzo estructural. Es una inversión que evita patologías mucho más costosas después."
-        },
-        {
-          "q": "¿Atienden veredas o zona rural de Soacha?",
-          "a": "Escríbenos con la ubicación exacta del predio. Confirmamos la viabilidad técnica y la logística de visita antes de cualquier compromiso; no afirmamos cobertura que no podamos sostener."
-        }
-      ],
-      "links": ["licencias", "arquitectura", "estructural", "comercial"],
-      "nearby": ["bosa"]
+      "nearby": [
+        "soacha"
+      ]
     }
   ],
   "projects": []

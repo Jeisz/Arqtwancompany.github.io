@@ -1,0 +1,197 @@
+[
+  {
+    "slug": "pot-soacha-2026",
+    "zone": "soacha",
+    "service": "licencias",
+    "name": "Nuevo POT de Soacha",
+    "card": "¿Qué cambia para mi casa con el nuevo POT?",
+    "cardText": "Alturas, reconocimiento y plazos que conviene revisar ahora.",
+    "h1": "Nuevo POT de Soacha 2026: qué cambia para tu casa",
+    "lede": "Soacha reemplazó su plan de ordenamiento después de 26 años. Si quieres ampliar, construir o poner en regla tu vivienda, la norma que conocías ya no es la vigente.",
+    "metaTitle": "Nuevo POT de Soacha 2026: qué cambia para tu casa | Arqtwan",
+    "metaDescription": "Qué cambia con el nuevo POT de Soacha (Acuerdo 29 de 2026): pisos permitidos, reconocimiento de casas sin licencia, plazos y barrios sin legalizar.",
+    "waMessage": "Hola Arqtwan, quiero saber qué me permite el nuevo POT de Soacha.\n- Barrio o dirección: \n- Pisos que tiene hoy: \n- Qué quiero hacer: ",
+    "blocks": [
+      {
+        "title": "La respuesta corta",
+        "text": "El Acuerdo 29 de 2026 adoptó el nuevo Plan de Ordenamiento Territorial y derogó el Acuerdo 46 de 2000. Lo que puedes hacer depende del tratamiento urbanístico de tu predio, es decir, de la categoría que le asigna el mapa del POT. Dos casas del mismo barrio pueden tener reglas distintas."
+      },
+      {
+        "title": "Cuántos pisos permite según el tratamiento",
+        "text": "Estas son las reglas generales para los dos tratamientos más comunes en zonas de vivienda ya construida. Falta cruzarlas con afectaciones, zonas de riesgo y la estructura real de la casa:",
+        "items": [
+          "Mejoramiento integral, en barrio legalizado: altura máxima de 4 pisos y ocupación de hasta el 80 % del área útil del predio.",
+          "Consolidación: altura básica de 3 pisos cuando no hay aislamientos laterales. Se puede superar según el ancho de la vía, con una compensación al municipio.",
+          "Barrio sin legalizar: no se admiten ampliaciones, obra nueva ni reconocimientos hasta que exista el acto de legalización. Solo se admite reforzamiento estructural, con condiciones."
+        ]
+      },
+      {
+        "title": "Hay un plazo para reconocer lo que ya construiste",
+        "text": "En algunos tratamientos el POT permite reconocer edificaciones existentes sin exigirles las normas nuevas de volumetría y ocupación, pero solo por un tiempo y si no afectan el espacio público. Después habrá que cumplir la norma completa:",
+        "items": [
+          "Renovación urbana: la solicitud debe presentarse en debida forma dentro de los dos años siguientes a la entrada en vigencia del POT.",
+          "Consolidación: el plazo es la vigencia de corto plazo del POT.",
+          "Mejoramiento integral legalizado: se puede reconocer con la altura y la volumetría existentes, en los términos de la ley nacional y si el uso está permitido."
+        ]
+      },
+      {
+        "title": "Si ya tenías un trámite o una licencia",
+        "text": "Las solicitudes de licencia radicadas en legal y debida forma antes del nuevo POT se deciden con la norma vigente cuando se radicaron. Además, el Decreto nacional 1448 de 2026 amplió por doce meses, de forma automática, licencias que estaban vigentes en agosto de 2026 en varios departamentos, entre ellos Cundinamarca. Conviene revisar la fecha exacta de tu licencia antes de darla por vencida."
+      },
+      {
+        "title": "Qué hacer primero",
+        "text": "Antes de pagar planos o comprar material, confirma estos puntos:",
+        "items": [
+          "Que el predio esté en Soacha y no en Bogotá.",
+          "Si el barrio tiene resolución de legalización.",
+          "Qué tratamiento y qué usos le asigna el mapa del POT.",
+          "Si hay afectación vial, ronda de río o zona de riesgo.",
+          "Si la estructura actual soporta lo que quieres construir."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "¿El nuevo POT de Soacha ya reemplazó al anterior?",
+        "a": "El Acuerdo 29 de 2026 derogó expresamente el Acuerdo 46 de 2000 y rige desde su publicación. Las solicitudes radicadas en debida forma antes se deciden con la norma anterior."
+      },
+      {
+        "q": "¿Puedo construir cuatro pisos en cualquier barrio de Soacha?",
+        "a": "No. Cuatro pisos es la altura máxima del tratamiento de mejoramiento integral en barrios legalizados. En otros tratamientos la regla es distinta, y la estructura de la casa también puede limitar la altura."
+      },
+      {
+        "q": "¿Cómo sé qué tratamiento tiene mi predio?",
+        "a": "Se consulta en los mapas oficiales del POT con la ubicación exacta del predio. También se puede pedir un concepto en una curaduría urbana de Soacha. Si nos escribes con la dirección, te orientamos sobre cómo revisarlo."
+      }
+    ],
+    "sources": ["acuerdo29", "decreto1448"]
+  },
+  {
+    "slug": "segundo-piso-soacha",
+    "zone": "soacha",
+    "service": "ampliacion",
+    "name": "Segundo piso en Soacha",
+    "card": "Quiero hacer un segundo o tercer piso",
+    "cardText": "Licencia, estructura y pasos antes de comprar material.",
+    "h1": "Segundo piso en Soacha: licencia, estructura y pasos",
+    "lede": "Agregar un piso exige dos respuestas antes de empezar: si la norma de Soacha lo permite en tu predio y si tu casa lo resiste.",
+    "metaTitle": "Segundo piso en Soacha: licencia, estructura y pasos | Arqtwan",
+    "metaDescription": "Qué necesitas para construir un segundo o tercer piso en Soacha: licencia de ampliación, revisión estructural, pisos permitidos por el POT y documentos.",
+    "waMessage": "Hola Arqtwan, quiero hacer un segundo o tercer piso en Soacha.\n- Barrio: \n- Pisos que tiene hoy: \n- Área aproximada por piso: ___ m²\n- ¿La casa tiene licencia o planos?: ",
+    "blocks": [
+      {
+        "title": "La respuesta corta",
+        "text": "Sí necesitas licencia: agregar un piso es una ampliación y se autoriza antes de construir. En Soacha se tramita ante las curadurías urbanas del municipio, no ante las de Bogotá. Si la casa actual tampoco tiene licencia, normalmente hay que resolver primero su reconocimiento."
+      },
+      {
+        "title": "Primero la norma: ¿tu predio lo permite?",
+        "text": "Con el POT de 2026, en los barrios legalizados con tratamiento de mejoramiento integral la altura máxima es de 4 pisos. En consolidación la altura básica es de 3 pisos cuando no hay aislamientos laterales. Si el barrio no está legalizado, no se admiten ampliaciones hasta que lo esté."
+      },
+      {
+        "title": "Después la estructura: ¿tu casa lo resiste?",
+        "text": "Que la norma permita otro piso no significa que la casa lo soporte. Una ingeniera o un ingeniero estructural debe revisar como mínimo:",
+        "items": [
+          "La cimentación: tipo, profundidad y estado.",
+          "Las columnas, vigas y muros que recibirán la carga nueva.",
+          "La placa o cubierta sobre la que se piensa construir.",
+          "Grietas, asentamientos y humedades existentes.",
+          "El suelo, cuando no hay estudio o la carga aumenta de forma importante."
+        ]
+      },
+      {
+        "title": "El orden que evita pagar dos veces",
+        "text": "Saltarse pasos es lo que suele encarecer la obra. Este es el orden recomendable:",
+        "items": [
+          "Verificar norma, legalización del barrio y afectaciones.",
+          "Levantar las medidas de la casa y revisar la estructura.",
+          "Definir el diseño y el refuerzo, si hace falta.",
+          "Preparar y radicar el expediente en la curaduría.",
+          "Presupuestar y construir con la licencia aprobada."
+        ]
+      },
+      {
+        "title": "De qué depende el costo",
+        "text": "No publicamos un precio por metro cuadrado porque engaña: dos segundos pisos con la misma área pueden costar muy distinto. Lo que más pesa es el refuerzo de la estructura existente, el sistema constructivo, los acabados, el acceso de materiales y los trámites pendientes. Con el barrio, el área y unas fotos te decimos qué hay que revisar para cotizar en serio."
+      }
+    ],
+    "faq": [
+      {
+        "q": "¿Necesito licencia si el segundo piso es liviano o en drywall?",
+        "a": "El material no elimina la necesidad de licencia: si aumentas el área construida, es una ampliación. Un sistema liviano puede reducir la carga sobre la casa, pero también debe revisarse técnicamente."
+      },
+      {
+        "q": "Mi casa no tiene planos. ¿Puedo ampliarla?",
+        "a": "En muchos casos sí. Se levanta un plano de lo que existe, se revisa la estructura y se define si hay que reconocer lo construido antes de ampliar o junto con la ampliación."
+      },
+      {
+        "q": "¿Cuánto se demora la licencia?",
+        "a": "La norma nacional da a la curaduría hasta 45 días hábiles para decidir, prorrogables hasta por la mitad de ese tiempo. El plazo se suspende mientras respondes las observaciones, por eso importa radicar completo."
+      }
+    ],
+    "sources": ["acuerdo29", "decreto1077", "curaduria1", "curaduria2"]
+  },
+  {
+    "slug": "casa-sin-licencia-soacha",
+    "zone": "soacha",
+    "service": "licencias",
+    "name": "Casa sin licencia en Soacha",
+    "card": "Mi casa se construyó sin licencia",
+    "cardText": "Cuándo se puede reconocer y cuándo el trámite es gratuito.",
+    "h1": "Casa construida sin licencia en Soacha: cómo ponerla en regla",
+    "lede": "El trámite se llama reconocimiento de edificación. No siempre procede, y en algunos casos el municipio lo hace gratis. Aquí te decimos cómo distinguirlo.",
+    "metaTitle": "Casa sin licencia en Soacha: cómo reconocerla | Arqtwan",
+    "metaDescription": "Reconocimiento de viviendas construidas sin licencia en Soacha: requisitos, barrios sin legalizar, casos gratuitos ante Planeación y documentos.",
+    "waMessage": "Hola Arqtwan, mi casa en Soacha se construyó sin licencia y quiero saber si se puede reconocer.\n- Barrio: \n- Año aproximado de construcción: \n- Número de pisos: \n- ¿El barrio está legalizado?: ",
+    "blocks": [
+      {
+        "title": "La respuesta corta",
+        "text": "Una casa terminada sin licencia puede regularizarse con un reconocimiento de edificación si el barrio está legalizado, el uso está permitido y la construcción cumple la antigüedad que exige la ley nacional. Si el barrio no está legalizado, el reconocimiento no procede todavía."
+      },
+      {
+        "title": "Antes de pagar: revisa si te corresponde gratis",
+        "text": "El POT de Soacha establece que el reconocimiento de viviendas de interés social ubicadas en asentamientos que fueron legalizados lo aprueba la Secretaría de Planeación y Ordenamiento Territorial sin costo para el solicitante. Si crees que es tu caso, pregunta allí primero. Preferimos decírtelo antes de que contrates algo que no necesitas."
+      },
+      {
+        "title": "Cuándo no se puede reconocer todavía",
+        "text": "Hay situaciones que se deben resolver antes o que impiden el trámite:",
+        "items": [
+          "El barrio no tiene acto de legalización urbanística.",
+          "El predio está en suelo de protección o en zona de riesgo no mitigable.",
+          "La construcción ocupa espacio público.",
+          "El uso actual no está permitido en ese sector.",
+          "La construcción es muy reciente y no cumple la antigüedad exigida."
+        ]
+      },
+      {
+        "title": "Qué documentos conviene reunir",
+        "text": "El expediente incluye un plano de levantamiento de lo construido y un peritaje técnico sobre la estabilidad de la edificación. Para la primera revisión basta con esto:",
+        "items": [
+          "Certificado de tradición y libertad o escritura.",
+          "Recibo del impuesto predial.",
+          "Fotos de la fachada, los costados y la cubierta.",
+          "Alguna prueba de la antigüedad de la casa, como recibos de servicios.",
+          "Medidas aproximadas y número de pisos."
+        ]
+      },
+      {
+        "title": "Reconocer no es lo mismo que ampliar",
+        "text": "El reconocimiento regulariza lo que ya existe. Si además quieres subir otro piso, necesitas una licencia de ampliación, y esa parte nueva sí debe cumplir la norma actual. Planear los dos trámites juntos evita levantar planos dos veces."
+      }
+    ],
+    "faq": [
+      {
+        "q": "¿Legalizar el barrio y reconocer mi casa es lo mismo?",
+        "a": "No. La legalización es del barrio completo y la decide el municipio. El reconocimiento es de tu casa y normalmente solo es posible cuando el barrio ya está legalizado."
+      },
+      {
+        "q": "¿Tener escritura significa que la casa está legal?",
+        "a": "La escritura demuestra la propiedad, pero no que la construcción tenga licencia. Son dos cosas diferentes y ambas importan al vender o pedir un crédito."
+      },
+      {
+        "q": "¿Me garantizan que aprueben el reconocimiento?",
+        "a": "No. La decisión es de la autoridad competente. Nuestro trabajo es decirte antes si el caso tiene sentido y preparar bien el expediente."
+      }
+    ],
+    "sources": ["acuerdo29", "minvivienda", "curaduria1", "curaduria2"]
+  }
+]
