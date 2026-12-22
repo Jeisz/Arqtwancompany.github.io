@@ -20,6 +20,7 @@ backup/
 # Paginas generadas: se reconstruyen en cada publicacion
 /index.html
 /proyectos.html
+/empresas.html
 /contacto.html
 /privacidad.html
 /404.html

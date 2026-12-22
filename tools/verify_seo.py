@@ -45,7 +45,7 @@ if '404' in sm:
 home = open(os.path.join(root, 'index.html'), encoding='utf-8').read()
 for token in ['brand-mark-96.png', 'preload" as="image"', 'fetchpriority="high"',
               'preload="none"', 'hasOfferCatalog', 'knowsAbout', 'contactPoint',
-              '8 servicios', 'servicios/estructural.html',
+              '9 servicios', 'servicios/estructural.html',
               'zonas/bosa.html', 'zonas/soacha.html', 'localidad 7']:
     if token not in home:
         problems.append('index.html: falta ' + token)

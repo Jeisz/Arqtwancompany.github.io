@@ -110,6 +110,13 @@ WA_LICENCIAS = (
 )
 
 WA_SERVICIOS = {
+    "redes": (
+        "Hola Arqtwan, necesito ayuda con tuberías o redes de agua y desagüe.\n"
+        "- Ubicación: \n"
+        "- Tipo de inmueble (casa, conjunto, colegio, obra nueva): \n"
+        "- Qué está pasando o qué necesito: \n"
+        "- Puedo enviar fotos: sí / no"
+    ),
     "arquitectura": (
         "Hola Arqtwan, necesito diseño arquitectónico.\n"
         "- Ubicación y área del predio: \n"
@@ -322,6 +329,7 @@ def header(ctx):
 {local_links}
           </ul>
         </li>
+        <li><a class="nav-link" href="{rel}empresas.html"{c_emp}>Empresas</a></li>
         <li><a class="nav-link" href="{rel}proyectos.html"{c_proy}>Proyectos</a></li>
         <li><a class="nav-link" href="{rel}contacto.html"{c_cont}>Contacto</a></li>
       </ul>
@@ -337,6 +345,7 @@ def header(ctx):
         submenu=submenu,
         local_links=local_links,
         c_home=curr("home"),
+        c_emp=curr("empresas"),
         c_proy=curr("proyectos"),
         c_cont=curr("contacto"),
     )
@@ -383,6 +392,7 @@ def footer(ctx):
         <h2 class="footer-title">Sitio</h2>
         <ul class="footer-links">
           <li><a href="{rel}index.html">Inicio</a></li>
+          <li><a href="{rel}empresas.html">Empresas y aliados</a></li>
           <li><a href="{rel}proyectos.html">Proyectos</a></li>
           <li><a href="{rel}contacto.html">Contacto</a></li>
 {zonas}
@@ -1591,6 +1601,98 @@ def contact_body(ctx):
     )
 
 
+WA_EMPRESAS = (
+    "Hola Arqtwan, escribo de una empresa y quiero hablar de un trabajo o una alianza.\n"
+    "- Empresa y cargo: \n"
+    "- Necesidad (licencias / planos / redes / varias viviendas): \n"
+    "- Municipio: \n"
+    "- Cantidad de predios o unidades: "
+)
+
+EMPRESAS_BLOCKS = [
+    {
+        "title": "Para quién trabajamos",
+        "text": "Nuestra experiencia está en vivienda, y ahí es donde más aportamos a otra empresa:",
+        "items": [
+            "Constructoras y maestros de obra que necesitan licencias y planos sin ampliar su nómina.",
+            "Inmobiliarias con casas que no se pueden vender o financiar por falta de licencia.",
+            "Propietarios de lotes que quieren desarrollar varias viviendas.",
+            "Administradores de conjuntos con fugas, humedades o redes envejecidas.",
+            "Colegios e instituciones con filtraciones o baterías de baños por renovar.",
+        ],
+    },
+    {
+        "title": "Qué podemos asumir por ti",
+        "text": "Puedes contratar una sola tarea o el paquete completo por predio:",
+        "items": [
+            "Revisión de viabilidad: norma, legalización del barrio y documentos.",
+            "Levantamiento, planos y expediente de licencia o reconocimiento.",
+            "Diseño y ejecución de redes de agua y desagüe.",
+            "Respuesta técnica a las observaciones de la curaduría.",
+        ],
+    },
+    {
+        "title": "Cómo empezamos",
+        "text": "Proponemos comenzar con un solo predio como prueba. Así conoces los entregables, los tiempos de respuesta y la forma de trabajo antes de asignar más. Si funciona, acordamos un valor por predio y un orden de entrega para el resto.",
+    },
+]
+
+EMPRESAS_FAQ = [
+    {
+        "q": "¿Quién hace el trabajo?",
+        "a": "Un equipo de cuatro profesionales, con especialistas en redes y tuberías. En la propuesta indicamos quién responde por cada parte y qué profesional firma cada documento.",
+    },
+    {
+        "q": "¿Pueden manejar varias licencias al mismo tiempo?",
+        "a": "Lo definimos según la cantidad y el estado de cada predio. Preferimos acordar entregas por grupos antes que comprometer fechas que dependen de la curaduría.",
+    },
+    {
+        "q": "¿Trabajan como aliados de otra constructora?",
+        "a": "Sí. Podemos encargarnos de las licencias o de las redes mientras tu empresa conserva la relación con el cliente. El alcance y las responsabilidades quedan por escrito.",
+    },
+]
+
+
+def business_body(ctx):
+    rel = ctx["rel"]
+    hero = page_hero(
+        ctx,
+        [("Inicio", rel + "index.html"), ("Empresas", "")],
+        "Constructoras · Inmobiliarias · Conjuntos",
+        "Licencias y redes para empresas que trabajan con vivienda",
+        "Nos encargamos de la parte que frena tus proyectos: licencias de casas, planos y redes de agua y desagüe. Un equipo de cuatro profesionales en Soacha y Bogotá.",
+        actions=wa_anchor(
+            ctx["site"], WA_EMPRESAS, "btn btn--primary", "empresas", "Hablar de una alianza"
+        )
+        + '\n          <a class="btn btn--ghost" href="#cotizar">Enviar un caso</a>',
+    )
+    form = """<section class="section" aria-labelledby="cotiza-title">
+  <div class="container">
+    <div class="split">
+      <div class="reveal">
+        <p class="eyebrow">Primer caso</p>
+        <h2 id="cotiza-title">Envíanos un predio y empezamos por ahí</h2>
+        <p class="section-lede">Cuéntanos la ubicación, qué se quiere hacer y qué documentos existen. Te decimos si es viable y qué haría falta.</p>
+      </div>
+      <div class="reveal" id="cotizar">
+        {form}
+      </div>
+    </div>
+  </div>
+</section>""".format(form=quote_form(ctx))
+    return "\n\n".join(
+        [hero]
+        + [
+            zone_block_section({"slug": "empresas"}, i, block)
+            for i, block in enumerate(EMPRESAS_BLOCKS, start=1)
+        ]
+        + [
+            faq_section(ctx, EMPRESAS_FAQ, "Preguntas de empresas"),
+            form,
+        ]
+    )
+
+
 PRIVACY_SECTIONS = [
     (
         "Quién es el responsable",
@@ -1766,6 +1868,7 @@ def org_node(site, services=None):
             "Diseño arquitectónico",
             "Diseño estructural",
             "Planos arquitectónicos",
+            "Redes hidráulicas y sanitarias",
             "Reconocimiento de edificación",
             "Legalización de viviendas",
             "Remodelación",
@@ -2129,6 +2232,40 @@ def build():
     )
     write("contacto.html", page(ctx, contact_body(ctx)))
 
+    empresas_title, empresas_description = seo_for(
+        data,
+        "empresas",
+        "Licencias y redes para constructoras e inmobiliarias | Arqtwan",
+        "Apoyo a constructoras, inmobiliarias y conjuntos en Soacha y Bogotá: licencias de "
+        "vivienda, planos y redes de agua y desagüe. Empieza con un predio.",
+    )
+    ctx = make_ctx(
+        data,
+        "empresas.html",
+        "empresas",
+        empresas_title,
+        empresas_description,
+        jsonld={
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "WebPage",
+                    "@id": base + "/empresas.html#page",
+                    "url": base + "/empresas.html",
+                    "name": empresas_title,
+                    "inLanguage": "es-CO",
+                    "about": {"@id": base + "/#organization"},
+                },
+                breadcrumb_node(
+                    site, [("Inicio", base + "/"), ("Empresas", base + "/empresas.html")]
+                ),
+                faq_node(EMPRESAS_FAQ),
+            ],
+        },
+        wa_message=WA_EMPRESAS,
+    )
+    write("empresas.html", page(ctx, business_body(ctx)))
+
     privacidad_title, privacidad_description = seo_for(
         data,
         "privacidad",
@@ -2180,7 +2317,7 @@ def build():
         [""]
         + ["zonas/" + z["slug"] + ".html" for z in data.get("zones", [])]
         + ["guias/" + g["slug"] + ".html" for g in data["guides"]]
-        + ["proyectos.html", "contacto.html", "privacidad.html"]
+        + ["empresas.html", "proyectos.html", "contacto.html", "privacidad.html"]
         + ["servicios/" + s["slug"] + ".html" for s in services]
     )
     entries = "\n".join(

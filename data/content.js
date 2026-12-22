@@ -80,6 +80,10 @@ window.ARQTWAN = {
       "administracion": {
         "title": "Administración de obra en Colombia | Arqtwan",
         "description": "Administración de obra con control de avance, presupuesto, calidad y actas. Informes periódicos, con tu constructor o con nuestro equipo."
+      },
+      "redes": {
+        "title": "Redes hidráulicas y sanitarias en Bogotá y Soacha | Arqtwan",
+        "description": "Diagnóstico, diseño y renovación de tuberías de agua y desagüe en casas, conjuntos y obras nuevas de Soacha y Bogotá. Especialistas en redes."
       }
     }
   },
@@ -243,6 +247,60 @@ window.ARQTWAN = {
         {
           "q": "¿La entrega incluye memoria de cálculo?",
           "a": "Sí. Entregamos memoria, planos y detalles: lo que necesita la revisión del proyecto y lo que necesita el constructor para ejecutar sin improvisar."
+        }
+      ]
+    },
+    {
+      "slug": "redes",
+      "name": "Redes y tuberías",
+      "short": "Redes de agua y desagüe diseñadas y ejecutadas por especialistas, coordinadas con la estructura.",
+      "summary": "Una tubería mal resuelta aparece después como humedad, mal olor o una placa rota. Revisamos, diseñamos y ejecutamos redes hidráulicas y sanitarias con profesionales especializados, desde una casa hasta varias unidades.",
+      "plate": "assets/img/plate-redes.svg",
+      "bullets": [
+        "Diagnóstico de fugas, humedades y desagües",
+        "Redes de agua potable, aguas residuales y aguas lluvias",
+        "Renovación de tuberías en casas existentes",
+        "Puntos nuevos para baños, cocinas y segundos pisos",
+        "Coordinación de pases y ductos con la estructura",
+        "Planos de redes para obra y para el expediente, cuando se requieren"
+      ],
+      "steps": [
+        {
+          "title": "Diagnóstico",
+          "text": "Revisamos síntomas, recorrido de tuberías, presión y desagües antes de romper."
+        },
+        {
+          "title": "Propuesta",
+          "text": "Definimos qué se conserva, qué se cambia y por dónde pasa la red nueva."
+        },
+        {
+          "title": "Ejecución",
+          "text": "Trabajamos por tramos para reducir roturas y cortes de agua."
+        },
+        {
+          "title": "Pruebas y entrega",
+          "text": "Probamos la red antes de cerrar muros o pisos y dejamos registro del recorrido."
+        }
+      ],
+      "deliverables": [
+        "Diagnóstico con fotos",
+        "Esquema o planos de redes, según el alcance",
+        "Lista de materiales y presupuesto",
+        "Registro de pruebas antes de cerrar",
+        "Recorrido final de las tuberías"
+      ],
+      "faq": [
+        {
+          "q": "¿Hay que romper todo para encontrar una fuga?",
+          "a": "No siempre. Primero se revisan los síntomas, el medidor y el recorrido probable de la red para limitar la intervención. Solo después se define dónde abrir."
+        },
+        {
+          "q": "¿Puedo poner otro baño en el segundo piso?",
+          "a": "Depende de la presión de agua, la pendiente del desagüe y los pases por la placa. Conviene definirlo antes de fundir, porque corregirlo después obliga a romper."
+        },
+        {
+          "q": "¿Atienden conjuntos residenciales y colegios?",
+          "a": "Sí, evaluamos esos casos. Empezamos con una visita de diagnóstico para definir el alcance, los horarios de trabajo y la forma de reducir los cortes de servicio."
         }
       ]
     },
@@ -593,7 +651,8 @@ window.ARQTWAN = {
         "ampliacion",
         "construccion",
         "arquitectura",
-        "estructural"
+        "estructural",
+        "redes"
       ],
       "nearby": [
         "bosa"

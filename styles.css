@@ -1939,7 +1939,7 @@ body.has-float .back-to-top {
 }
 
 /* ---------- 12. Adaptacion ---------- */
-@media (min-width: 981px) and (max-width: 1120px) {
+@media (min-width: 981px) and (max-width: 1190px) {
   .site-header .brand-text span {
     display: none;
   }
@@ -1948,8 +1948,8 @@ body.has-float .back-to-top {
     padding-inline: 0.55rem;
   }
 
-  .header-cta {
-    padding-inline: 0.9rem;
+  .header-actions .header-cta {
+    display: none;
   }
 }
 
