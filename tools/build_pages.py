@@ -276,6 +276,11 @@ def brand_mark(rel, size=38):
     ).format(rel=rel, s=size)
 
 
+def project_link(ctx, markup):
+    """Enlaces a Proyectos: solo aparecen cuando hay obras publicadas."""
+    return markup.format(rel=ctx["rel"]) if ctx.get("projects") else ""
+
+
 def header(ctx):
     rel = ctx["rel"]
     services = ctx["services"]
@@ -332,8 +337,7 @@ def header(ctx):
           </ul>
         </li>
         <li><a class="nav-link" href="{rel}empresas.html"{c_emp}>Empresas</a></li>
-        <li><a class="nav-link" href="{rel}proyectos.html"{c_proy}>Proyectos</a></li>
-        <li><a class="nav-link" href="{rel}contacto.html"{c_cont}>Contacto</a></li>
+{nav_proy}        <li><a class="nav-link" href="{rel}contacto.html"{c_cont}>Contacto</a></li>
       </ul>
     </nav>
     <div class="header-actions">
@@ -348,7 +352,12 @@ def header(ctx):
         local_links=local_links,
         c_home=curr("home"),
         c_emp=curr("empresas"),
-        c_proy=curr("proyectos"),
+        nav_proy=project_link(
+            ctx,
+            '        <li><a class="nav-link" href="{rel}proyectos.html"'
+            + curr("proyectos")
+            + ">Proyectos</a></li>\n",
+        ),
         c_cont=curr("contacto"),
     )
 
@@ -397,8 +406,7 @@ def footer(ctx):
           <li><a href="{rel}visita.html">Visita en sitio</a></li>
           <li><a href="{rel}diagnostico.html">Diagnóstico rápido</a></li>
           <li><a href="{rel}empresas.html">Empresas y aliados</a></li>
-          <li><a href="{rel}proyectos.html">Proyectos</a></li>
-          <li><a href="{rel}contacto.html">Contacto</a></li>
+{foot_proy}          <li><a href="{rel}contacto.html">Contacto</a></li>
 {zonas}
           <li><a href="{rel}privacidad.html">Política de privacidad</a></li>
         </ul>
@@ -423,6 +431,9 @@ def footer(ctx):
   </div>
 </footer>
 """.format(
+        foot_proy=project_link(
+            ctx, '          <li><a href="{rel}proyectos.html">Proyectos</a></li>\n'
+        ),
         rel=rel,
         mark=brand_mark(rel, 40),
         services=service_links,
@@ -476,28 +487,6 @@ def shorten(text, limit=90):
     if " " in cut.strip():
         cut = cut[: cut.rstrip().rfind(" ")]
     return cut.rstrip(" ,;:.-") + "…"
-
-
-def stats_block(site, service_count=7):
-    years = site.get("experienceYears", "10")
-    items = [
-        (years + " años", "de experiencia acumulada entre diseño, trámites y obra."),
-        ("{0} servicios".format(service_count), "integrados: del expediente de licencia a la entrega de obra."),
-        ("1 solo equipo", "arquitectura, ingeniería y construcción coordinadas."),
-        ("Colombia", "atención de proyectos residenciales y comerciales."),
-    ]
-    cells = "\n".join(
-        '        <div class="reveal"><span class="stat__value">{v}</span>'
-        '<span class="stat__label">{l}</span></div>'.format(v=esc(v), l=esc(l))
-        for v, l in items
-    )
-    return (
-        '<section class="stat-strip" aria-label="Arqtwan en cifras">\n'
-        '  <div class="container">\n'
-        '    <div class="stat-strip__inner">\n'
-        + cells
-        + "\n    </div>\n  </div>\n</section>"
-    )
 
 
 def service_cards(rel, services, limit=None, wide_first=False):
@@ -568,9 +557,7 @@ def hero_home(ctx):
       <span>{hours}</span>
     </div>
   </div>
-</section>
-
-{stats}""".format(
+</section>""".format(
         rel=rel,
         kicker=kicker,
         title=title,
@@ -579,7 +566,6 @@ def hero_home(ctx):
         years=years,
         area=esc(site.get("serviceArea", "Atención en Colombia")),
         hours=esc(site.get("hours", "")),
-        stats=stats_block(site, len(ctx["services"])),
     )
 
 
@@ -600,10 +586,13 @@ def services_section(ctx, title=None, lede=None):
     <div class="service-grid">
 {cards}
     </div>
-    <p class="mt-2"><a class="link-arrow" href="{rel}proyectos.html">Ver proyectos y alcances</a></p>
-  </div>
+{proy}  </div>
 </section>""".format(
-        title=esc(title), lede=esc(lede), cards=service_cards(rel, ctx["services"]), rel=rel
+        title=esc(title), lede=esc(lede), cards=service_cards(rel, ctx["services"]), rel=rel,
+        proy=project_link(
+            ctx,
+            '    <p class="mt-2"><a class="link-arrow" href="{rel}proyectos.html">Ver proyectos</a></p>\n',
+        ),
     )
 
 
@@ -629,7 +618,7 @@ def home_services_section(ctx):
     <div class="section-head">
       <p class="eyebrow">Servicios</p>
       <h2 id="servicios-title">Servicios para tu casa</h2>
-      <p class="section-lede">Puedes contratar solo una parte o dejarnos todo el proceso.</p>
+      <p class="section-lede">Puedes contratar solo una parte o dejarnos todo el proceso. Trabajamos con profesionales habilitados y contratistas aliados.</p>
     </div>
     <div class="service-grid">
 {cards}
@@ -638,37 +627,15 @@ def home_services_section(ctx):
     <div class="service-index mt-2">
 {rows}
     </div>
-    <p class="mt-2"><a class="link-arrow" href="{rel}proyectos.html">Ver proyectos y alcances</a></p>
-  </div>
-</section>""".format(cards=service_cards(rel, main), rows=rows, rel=rel)
-
-
-def split_section(ctx):
-    rel = ctx["rel"]
-    return """<section class="section section--paper" aria-labelledby="porque-title">
-  <div class="container">
-    <div class="split">
-      <div class="reveal">
-        <p class="eyebrow">Por qué Arqtwan</p>
-        <h2 id="porque-title">Un interlocutor técnico, no tres proveedores sueltos</h2>
-        <p class="section-lede">Cuando el arquitecto, el ingeniero y el constructor no hablan entre sí, los errores aparecen en obra: cambios de última hora, sobrecostos y trámites que se devuelven. En Arqtwan coordinamos las tres partes sobre el mismo expediente.</p>
-        <ul class="checklist mt-2">
-          <li>Revisión normativa antes de invertir en diseño.</li>
-          <li>Planos, memorias y presupuesto con el mismo criterio.</li>
-          <li>Documentación ordenada para la autoridad y para la obra.</li>
-          <li>Decisiones explicadas en lenguaje claro, sin tecnicismos innecesarios.</li>
-        </ul>
-        <p class="plate-note">Trabajamos con contratistas aliados y profesionales habilitados según el alcance de cada proyecto.</p>
-      </div>
-      <div class="split__media reveal">
-        <figure class="figure mb-0">
-          <img src="{rel}assets/img/plate-arquitectura.svg" alt="Lámina técnica ilustrativa de Arqtwan con plantas y detalles constructivos" width="1200" height="900" loading="lazy" decoding="async">
-          <figcaption class="figure__caption"><span>Imagen ilustrativa</span><span>No corresponde a un proyecto ejecutado</span></figcaption>
-        </figure>
-      </div>
-    </div>
-  </div>
-</section>""".format(rel=rel)
+{proy}  </div>
+</section>""".format(
+        cards=service_cards(rel, main),
+        rows=rows,
+        proy=project_link(
+            ctx,
+            '    <p class="mt-2"><a class="link-arrow" href="{rel}proyectos.html">Ver proyectos</a></p>\n',
+        ),
+    )
 
 
 def process_section(ctx, steps=None, title="Cómo trabajamos"):
@@ -1001,7 +968,10 @@ def guide_body(ctx, g, zone):
     name = zone["name"]
     actions = wa_anchor(
         site, g["waMessage"], "btn btn--primary", "guia-" + g["slug"], "Consultar mi caso"
-    ) + '\n          <a class="btn btn--ghost" href="#cotizar">Usar el formulario</a>'
+    ) + (
+        '\n          <a class="btn btn--ghost" href="{0}visita.html?ciudad={1}#cotizar">'
+        "Pedir una visita</a>"
+    ).format(rel, esc(name))
     hero = page_hero(
         ctx,
         [
@@ -1044,6 +1014,7 @@ def guide_body(ctx, g, zone):
         [hero]
         + blocks
         + [
+            visit_section(ctx, name, paper=len(blocks) % 2 == 1),
             local_form_section(ctx, name, g["service"]),
             faq_section(ctx, g["faq"]),
             guides_section(ctx, others, "Seguir leyendo", "Otras guías para " + name),
@@ -1088,9 +1059,7 @@ def home_body(ctx):
         ),
         zones_section(ctx),
         process_section(ctx),
-        split_section(ctx),
         faq_section(ctx, HOME_FAQ),
-        cta_band(ctx),
         form_section(ctx),
     ]
     return "\n\n".join(parts)
@@ -1472,6 +1441,11 @@ def service_body(ctx, s):
         [
             hero,
             includes,
+            visit_section(
+                ctx,
+                title=VISIT_TITLES.get(s["slug"], "Vamos a tu casa antes de que gastes en planos"),
+                paper=True,
+            ),
             process_section(ctx, s.get("steps", []), "Cómo se desarrolla"),
             faq_section(ctx, faq_items, "Preguntas sobre " + name.lower().rstrip(".")),
             service_index(ctx, current=s["slug"]),
@@ -1963,16 +1937,26 @@ def diagnosis_body(ctx):
     return "\n\n".join([hero, quiz, cta_band(ctx, form_href=rel + "visita.html")])
 
 
-def visit_section(ctx, city=""):
+VISIT_TITLES = {
+    "redes": "Vamos a tu casa antes de que rompas",
+    "comercial": "Vamos a tu local antes de que inviertas",
+    "administracion": "Vamos a tu obra y vemos en qué va",
+    "construccion": "Vamos a tu predio antes de que compres material",
+    "remodelacion": "Vamos a tu casa antes de que empieces la obra",
+    "ampliacion": "Vamos a tu casa antes de que sumes otro piso",
+}
+
+
+def visit_section(ctx, city="", title="Vamos a tu casa antes de que gastes en planos", paper=False):
     """Franja con los dos caminos de entrada: diagnóstico y visita."""
     rel = ctx["rel"]
     href = rel + "visita.html" + ("?ciudad=" + city if city else "") + "#cotizar"
-    return """<section class="section" aria-labelledby="visita-title">
+    return """<section class="section{paper}" aria-labelledby="visita-title">
   <div class="container">
     <div class="split">
       <div class="reveal">
         <p class="eyebrow">Visita en sitio</p>
-        <h2 id="visita-title">Vamos a tu casa antes de que gastes en planos</h2>
+        <h2 id="visita-title">{title}</h2>
         <p class="section-lede">Revisamos contigo la estructura a la vista, las tuberías y los papeles, y te decimos qué conviene hacer primero.</p>
         <p class="mt-2"><a class="btn btn--primary" href="{href}">Pedir una visita</a></p>
       </div>
@@ -1984,7 +1968,9 @@ def visit_section(ctx, city=""):
       </div>
     </div>
   </div>
-</section>""".format(href=esc(href), rel=rel)
+</section>""".format(
+        href=esc(href), rel=rel, title=esc(title), paper=" section--paper" if paper else ""
+    )
 
 
 PRIVACY_SECTIONS = [
@@ -2517,6 +2503,7 @@ def build():
         "proyectos",
         proyectos_title,
         proyectos_description,
+        robots=None if data.get("projects") else "noindex, follow",
         jsonld={
             "@context": "https://schema.org",
             "@graph": [
@@ -2700,7 +2687,8 @@ def build():
         [""]
         + ["zonas/" + z["slug"] + ".html" for z in data.get("zones", [])]
         + ["guias/" + g["slug"] + ".html" for g in data["guides"]]
-        + ["visita.html", "diagnostico.html", "empresas.html", "proyectos.html", "contacto.html", "privacidad.html"]
+        + ["visita.html", "diagnostico.html", "empresas.html", "contacto.html", "privacidad.html"]
+        + (["proyectos.html"] if data.get("projects") else [])
         + ["servicios/" + s["slug"] + ".html" for s in services]
     )
     entries = "\n".join(

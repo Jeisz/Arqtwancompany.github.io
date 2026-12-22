@@ -2258,10 +2258,10 @@ body.has-float .back-to-top {
   transform: none;
 }
 
-
-
-
-
-
-
-
+/* Portada en celular: laminas mas bajas para llegar antes al contenido */
+@media (max-width: 620px) {
+  #servicios .service-card__media {
+    height: 120px;
+    aspect-ratio: auto;
+  }
+}

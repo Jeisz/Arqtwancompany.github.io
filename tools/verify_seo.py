@@ -35,8 +35,10 @@ for f in files:
 
 sm = open(os.path.join(root, 'sitemap.xml'), encoding='utf-8').read()
 locs = re.findall(r'<loc>(.*?)</loc>', sm)
-if len(locs) != len(pages):
-    problems.append('sitemap: %d urls vs %d paginas' % (len(locs), len(pages)))
+# Proyectos sale del sitemap mientras no haya obras publicadas
+esperadas = len(pages) - (0 if 'proyectos.html' in sm else 1)
+if len(locs) != esperadas:
+    problems.append('sitemap: %d urls vs %d paginas' % (len(locs), esperadas))
 if 'servicios/estructural.html' not in sm:
     problems.append('sitemap: falta estructural')
 if '404' in sm:
@@ -45,10 +47,14 @@ if '404' in sm:
 home = open(os.path.join(root, 'index.html'), encoding='utf-8').read()
 for token in ['brand-mark-96.png', 'preload" as="image"', 'fetchpriority="high"',
               'preload="none"', 'hasOfferCatalog', 'knowsAbout', 'contactPoint',
-              '9 servicios', 'servicios/estructural.html',
+              'servicios/estructural.html',
               'zonas/bosa.html', 'zonas/soacha.html', 'localidad 7']:
     if token not in home:
         problems.append('index.html: falta ' + token)
+
+home_main = home[home.index('<main'):home.index('</main>')]
+if len(set(re.findall(r'servicios/[a-z]+\.html', home_main))) != 9:
+    problems.append('index.html: la portada no enlaza los 9 servicios')
 
 # --- indexabilidad, Open Graph, breadcrumbs y titulos unicos ---
 titles = {}
@@ -68,6 +74,10 @@ for f in files:
     if f.endswith('404.html'):
         if 'noindex' not in h:
             problems.append(rel + ': 404 sin noindex')
+    elif rel == 'proyectos.html' and 'proyectos.html' not in sm:
+        # Sin obras publicadas: fuera del sitemap y noindex
+        if 'noindex' not in h:
+            problems.append(rel + ': vacio y sin noindex')
     elif 'noindex' in h:
         problems.append(rel + ': no deberia ser noindex')
     if rel.replace(os.sep, '/') not in ('index.html', '404.html'):
