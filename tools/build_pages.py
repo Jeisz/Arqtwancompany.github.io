@@ -559,7 +559,7 @@ def hero_home(ctx):
     <h1 class="hero__title" id="hero-title">{title}</h1>
     <p class="hero__lede">{lede}</p>
     <div class="hero__actions">
-      <a class="btn btn--primary" href="{rel}contacto.html">Cotizar mi proyecto</a>
+      <a class="btn btn--primary" href="{rel}visita.html">Pedir una visita</a>
       {wa_hero}
     </div>
     <div class="hero__meta">
@@ -605,6 +605,42 @@ def services_section(ctx, title=None, lede=None):
 </section>""".format(
         title=esc(title), lede=esc(lede), cards=service_cards(rel, ctx["services"]), rel=rel
     )
+
+
+HOME_MAIN_SERVICES = ("licencias", "ampliacion", "redes")
+
+
+def home_services_section(ctx):
+    """Portada: tres servicios de vivienda en grande y el resto como lista."""
+    rel = ctx["rel"]
+    by_slug = {s["slug"]: s for s in ctx["services"]}
+    main = [by_slug[slug] for slug in HOME_MAIN_SERVICES if slug in by_slug]
+    others = [s for s in ctx["services"] if s["slug"] not in HOME_MAIN_SERVICES]
+    rows = "\n".join(
+        '      <a class="service-index__row" href="{rel}servicios/{slug}.html">'
+        "<span>{idx:02d}</span><div><strong>{name}</strong>"
+        "<small>{short}</small></div></a>".format(
+            rel=rel, slug=s["slug"], idx=i, name=esc(s["name"]), short=esc(s.get("short", ""))
+        )
+        for i, s in enumerate(others, start=len(main) + 1)
+    )
+    return """<section class="section section--paper" id="servicios" aria-labelledby="servicios-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Servicios</p>
+      <h2 id="servicios-title">Servicios para tu casa</h2>
+      <p class="section-lede">Puedes contratar solo una parte o dejarnos todo el proceso.</p>
+    </div>
+    <div class="service-grid">
+{cards}
+    </div>
+    <h3 class="mt-2">También hacemos</h3>
+    <div class="service-index mt-2">
+{rows}
+    </div>
+    <p class="mt-2"><a class="link-arrow" href="{rel}proyectos.html">Ver proyectos y alcances</a></p>
+  </div>
+</section>""".format(cards=service_cards(rel, main), rows=rows, rel=rel)
 
 
 def split_section(ctx):
@@ -1041,9 +1077,8 @@ def form_section(ctx):
 def home_body(ctx):
     parts = [
         hero_home(ctx),
-        services_section(ctx),
         visit_section(ctx),
-        zones_section(ctx),
+        home_services_section(ctx),
         guides_section(
             ctx,
             ctx["guides"],
@@ -1051,8 +1086,9 @@ def home_body(ctx):
             "¿Tu casa está en Soacha?",
             "Soacha estrenó plan de ordenamiento en 2026. Empieza por la pregunta que más se parece a tu caso.",
         ),
-        split_section(ctx),
+        zones_section(ctx),
         process_section(ctx),
+        split_section(ctx),
         faq_section(ctx, HOME_FAQ),
         cta_band(ctx),
         form_section(ctx),
@@ -1118,7 +1154,7 @@ def service_index(ctx, current=None, title="Servicios relacionados"):
                 slug=s["slug"],
                 idx=i,
                 name=esc(s["name"]),
-                short=esc(shorten(s.get("short", ""), 92)),
+                short=esc(s.get("short", "")),
             )
         )
     return """<section class="section" aria-labelledby="otros-title">
@@ -1221,7 +1257,7 @@ def zone_related(ctx, z):
                 slug=s["slug"],
                 idx=i,
                 name=esc(s["name"]),
-                short=esc(shorten(s.get("short", ""), 92)),
+                short=esc(s.get("short", "")),
             )
         )
     zmap = {x["slug"]: x for x in ctx.get("zones") or []}

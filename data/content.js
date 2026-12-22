@@ -33,10 +33,10 @@ window.ARQTWAN = {
     "ogImage": "assets/img/og-arqtwan.jpg",
     "repo": "Jeisz/Arqtwancompany.github.io",
     "hero": {
-      "kicker": "Arquitectura · Ingeniería · Construcción",
-      "title": "Arquitectura y construcción con criterio técnico",
-      "titleEm": "criterio técnico",
-      "lede": "Diseñamos, tramitamos licencias y construimos con un solo equipo. Revisamos la norma antes de dibujar, calculamos antes de comprar material y documentamos cada decisión para que tu obra avance sin sorpresas evitables."
+      "kicker": "Soacha · Bosa · Bogotá",
+      "title": "Licencias, segundos pisos y tuberías para tu casa",
+      "titleEm": "para tu casa",
+      "lede": "Vamos a tu casa, revisamos la norma y la estructura, y te decimos qué hacer primero. Después nos encargamos de los planos, la licencia y la obra."
     }
   },
   "seo": {
