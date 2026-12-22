@@ -403,6 +403,7 @@ def footer(ctx):
         <h2 class="footer-title">Contacto</h2>
         <ul class="footer-contact">
           <li><strong>WhatsApp</strong><a href="{wa}" data-wa="{wa_msg}" data-wa-origen="footer" target="_blank" rel="noopener">{phone}</a></li>
+          {address}
           <li><strong>Horario</strong>{hours}</li>
           <li><strong>Cobertura</strong>{area}</li>
         </ul>
@@ -425,6 +426,7 @@ def footer(ctx):
         wa=esc(href),
         wa_msg=wa_attr(wa_msg),
         phone=esc(phone),
+        address=address_item(site, "Oficina"),
         hours=esc(site.get("hours", "")),
         area=esc(site.get("serviceArea", "")),
     )
@@ -1568,6 +1570,7 @@ def contact_body(ctx):
           <p class="eyebrow">WhatsApp</p>
           <p class="mb-0">{wa_card}</p>
           <ul class="checklist mt-2">
+            {address}
             <li><strong>Horario:</strong> {hours}</li>
             <li><strong>Cobertura:</strong> {area}</li>
             <li><strong>Respuesta:</strong> en horario hábil, normalmente el mismo día.</li>
@@ -1582,6 +1585,7 @@ def contact_body(ctx):
   </div>
 </section>""".format(
         phone=esc(site.get("whatsappDisplay", "")),
+        address=address_item(site, "Oficina: "),
         hours=esc(site.get("hours", "")),
         area=esc(site.get("serviceArea", "")),
         form=quote_form(ctx),
@@ -1807,6 +1811,48 @@ def service_faq(s):
     return items
 
 
+def postal_address(site):
+    a = site.get("address") or {}
+    node = {"@type": "PostalAddress", "addressCountry": "CO"}
+    if a.get("street"):
+        node.update(
+            {
+                "streetAddress": a["street"],
+                "addressLocality": "Bogotá",
+                "addressRegion": "Bogotá D.C.",
+                "postalCode": a.get("postalCode", ""),
+            }
+        )
+    return node
+
+
+def geo_fields(site):
+    a = site.get("address") or {}
+    if not (a.get("lat") and a.get("lng")):
+        return {}
+    fields = {"geo": {"@type": "GeoCoordinates", "latitude": a["lat"], "longitude": a["lng"]}}
+    if a.get("mapUrl"):
+        fields["hasMap"] = a["mapUrl"]
+    return fields
+
+
+def address_text(site):
+    a = site.get("address") or {}
+    return ", ".join(x for x in (a.get("street"), a.get("area")) if x)
+
+
+def address_item(site, label):
+    """Fila de lista con la dirección y el enlace al mapa; vacía si no hay dirección."""
+    text = address_text(site)
+    if not text:
+        return ""
+    url = (site.get("address") or {}).get("mapUrl", "")
+    link = (
+        ' <a class="map-link" href="{0}" target="_blank" rel="noopener">Cómo llegar</a>'.format(esc(url)) if url else ""
+    )
+    return "<li><strong>{0}</strong>{1}{2}</li>".format(label, esc(text), link)
+
+
 def org_node(site, services=None):
     base = (site.get("url") or "https://arqtwan.com").rstrip("/")
     node = {
@@ -1839,7 +1885,8 @@ def org_node(site, services=None):
             {"@type": "City", "name": "Soacha"},
             {"@type": "AdministrativeArea", "name": "Cundinamarca"},
         ],
-        "address": {"@type": "PostalAddress", "addressCountry": "CO"},
+        "address": postal_address(site),
+        **geo_fields(site),
         "contactPoint": {
             "@type": "ContactPoint",
             "telephone": site.get("whatsappDisplay", ""),

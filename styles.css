@@ -1412,6 +1412,12 @@ strong {
 }
 
 .footer-links a:hover,
+.map-link {
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .footer-contact a:hover {
   color: var(--brand-light);
 }

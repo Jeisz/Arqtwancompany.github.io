@@ -19,6 +19,14 @@ window.ARQTWAN = {
     "whatsappDisplay": "+57 304 301 8508",
     "email": "",
     "city": "Colombia",
+    "address": {
+      "street": "Carrera 83A # 72-03 Sur",
+      "area": "Bosa, Bogotá",
+      "postalCode": "110734",
+      "lat": 4.6145512,
+      "lng": -74.1956639,
+      "mapUrl": "https://maps.google.com/?cid=2189428743023989098"
+    },
     "serviceArea": "Bogotá · Bosa · Soacha · Colombia",
     "hours": "Lunes a viernes · 8:00 a.m. a 6:00 p.m.",
     "experienceYears": "10",
