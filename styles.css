@@ -1304,6 +1304,101 @@ strong {
   padding-right: 2.2rem;
 }
 
+.quiz {
+  display: grid;
+  gap: 1.8rem;
+}
+
+.quiz__group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.quiz__group legend {
+  margin-bottom: 0.8rem;
+  padding: 0;
+  font-family: var(--font-head);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.quiz__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.quiz__option {
+  position: relative;
+  cursor: pointer;
+}
+
+.quiz__option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.quiz__option span {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 0.94rem;
+}
+
+.quiz__option input:checked + span {
+  border-color: var(--brand);
+  box-shadow: inset 0 0 0 1px var(--brand);
+  font-weight: 600;
+}
+
+.quiz__option input:focus-visible + span {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.quiz-result {
+  margin-top: 1.6rem;
+  scroll-margin-top: 100px;
+}
+
+.quiz-result[hidden] {
+  display: none;
+}
+
+/* El resultado ya trae su propio boton de WhatsApp con las respuestas */
+.has-quiz-result .wa-float {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .quiz-result__actions .btn {
+    width: 100%;
+  }
+}
+
+.quiz-result h2:focus {
+  outline: none;
+}
+
+.quiz-result__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.6rem;
+}
+
 .field--consent label {
   font-family: var(--font-body);
   font-size: 0.82rem;

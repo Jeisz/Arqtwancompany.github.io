@@ -324,8 +324,10 @@ def header(ctx):
           </ul>
         </li>
         <li class="nav-item--menu" data-submenu>
-          <button class="nav-link nav-toggle-menu" type="button" aria-expanded="false" aria-controls="menu-zonas">Zonas y guías</button>
+          <button class="nav-link nav-toggle-menu" type="button" aria-expanded="false" aria-controls="menu-zonas">Visitas y guías</button>
           <ul class="nav-submenu" id="menu-zonas">
+          <li><a href="{rel}visita.html">Visita en sitio<small>Revisamos tu predio contigo</small></a></li>
+          <li><a href="{rel}diagnostico.html">Diagnóstico rápido<small>5 preguntas, sin registro</small></a></li>
 {local_links}
           </ul>
         </li>
@@ -392,6 +394,8 @@ def footer(ctx):
         <h2 class="footer-title">Sitio</h2>
         <ul class="footer-links">
           <li><a href="{rel}index.html">Inicio</a></li>
+          <li><a href="{rel}visita.html">Visita en sitio</a></li>
+          <li><a href="{rel}diagnostico.html">Diagnóstico rápido</a></li>
           <li><a href="{rel}empresas.html">Empresas y aliados</a></li>
           <li><a href="{rel}proyectos.html">Proyectos</a></li>
           <li><a href="{rel}contacto.html">Contacto</a></li>
@@ -1038,6 +1042,7 @@ def home_body(ctx):
     parts = [
         hero_home(ctx),
         services_section(ctx),
+        visit_section(ctx),
         zones_section(ctx),
         guides_section(
             ctx,
@@ -1303,6 +1308,7 @@ def zone_body(ctx, z):
     ]
     if blocks:
         parts.append(blocks)
+    parts.append(visit_section(ctx, name))
     parts.append(zone_related(ctx, z))
     if z.get("faq"):
         parts.append(
@@ -1695,6 +1701,254 @@ def business_body(ctx):
             form,
         ]
     )
+
+
+WA_VISITA = (
+    "Hola Arqtwan, quiero agendar una visita en sitio.\n"
+    "- Barrio y municipio: \n"
+    "- Qué quiero revisar: \n"
+    "- Día y hora que me sirven: "
+)
+
+VISITA_BLOCKS = [
+    {
+        "title": "Qué revisamos en el sitio",
+        "text": "Una foto no muestra cómo está apoyada una placa ni por dónde baja un desagüe. En la visita miramos lo que puede cambiar tu presupuesto:",
+        "items": [
+            "Medidas generales, pisos construidos y linderos visibles.",
+            "Señales en columnas, placas, muros y cubierta, a simple vista.",
+            "Recorrido probable de tuberías, humedades y desagües.",
+            "Acceso de materiales, casas vecinas y condiciones de la vía.",
+            "Papeles que ya tienes: escritura, planos, licencia o recibos.",
+        ],
+    },
+    {
+        "title": "Qué sabes al terminar",
+        "text": "La idea es que puedas decidir el siguiente paso sin gastar de más:",
+        "items": [
+            "Si tu idea parece viable o qué dato falta para saberlo.",
+            "Qué trámite o estudio conviene hacer primero.",
+            "Qué documentos debes conseguir.",
+            "Qué necesitamos para enviarte una propuesta por escrito.",
+        ],
+    },
+    {
+        "title": "Qué no reemplaza",
+        "text": "La visita es una revisión visual. No reemplaza un estudio de suelos, un cálculo estructural ni la respuesta de la curaduría. Si tu caso necesita alguno de ellos, te lo decimos.",
+    },
+]
+
+VISITA_FAQ = [
+    {
+        "q": "¿La visita tiene costo?",
+        "a": "Depende de la ubicación y de lo que haya que revisar. Te confirmamos por WhatsApp si tiene costo y cuánto es antes de agendar. No vamos al predio sin que lo hayas aprobado.",
+    },
+    {
+        "q": "¿A qué zonas van?",
+        "a": "Principalmente a Soacha, Bosa y otras localidades de Bogotá. Si tu predio está en otro municipio, escríbenos y te decimos si podemos ir.",
+    },
+    {
+        "q": "¿Quién debe estar presente?",
+        "a": "El propietario o una persona autorizada que conozca la casa y pueda abrir los espacios que se van a revisar.",
+    },
+    {
+        "q": "¿Qué debo tener a la mano?",
+        "a": "Lo que tengas: escritura, certificado de tradición, planos, licencia anterior, recibo del predial y fotos de la construcción. Si no tienes nada, también podemos empezar.",
+    },
+]
+
+
+def visit_form(ctx):
+    return """<form class="form-card" data-quote-form data-intro="Hola Arqtwan, quiero agendar una visita en sitio." data-origen="visita">
+  <div class="form">
+    <div class="form__row">
+      <div class="field">
+        <label for="vf-nombre">Nombre <span class="req">*</span></label>
+        <input class="input" id="vf-nombre" name="nombre" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="vf-telefono">WhatsApp <span class="req">*</span></label>
+        <input class="input" id="vf-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required>
+      </div>
+    </div>
+    <div class="form__row">
+      <div class="field">
+        <label for="vf-ciudad">Municipio o localidad</label>
+        <select class="select" id="vf-ciudad" name="ciudad">
+          <option value="">Elige una opción</option>
+          <option value="Soacha">Soacha</option>
+          <option value="Bosa">Bosa</option>
+          <option value="Otra localidad de Bogotá">Otra localidad de Bogotá</option>
+          <option value="Otro municipio">Otro municipio</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="vf-barrio">Barrio</label>
+        <input class="input" id="vf-barrio" name="barrio" type="text" data-msg="Barrio">
+      </div>
+    </div>
+    <div class="form__row">
+      <div class="field">
+        <label for="vf-dia">Día que te sirve</label>
+        <select class="select" id="vf-dia" name="dia" data-msg="Día">
+          <option value="Lo antes posible">Lo antes posible</option>
+          <option value="Lunes">Lunes</option>
+          <option value="Martes">Martes</option>
+          <option value="Miércoles">Miércoles</option>
+          <option value="Jueves">Jueves</option>
+          <option value="Viernes">Viernes</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="vf-franja">Horario</label>
+        <select class="select" id="vf-franja" name="franja" data-msg="Horario">
+          <option value="Mañana, de 8 a 12">Mañana, de 8 a 12</option>
+          <option value="Tarde, de 12 a 6">Tarde, de 12 a 6</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="vf-mensaje">¿Qué quieres revisar?</label>
+      <textarea class="textarea" id="vf-mensaje" name="mensaje" placeholder="Ejemplo: quiero saber si la placa aguanta un segundo piso"></textarea>
+    </div>
+    <div class="field field--consent">
+      <label for="vf-acepto">
+        <input type="checkbox" id="vf-acepto" name="acepto" required>
+        Acepto que mis datos se usen únicamente para responder esta solicitud. <a href="{rel}privacidad.html">Política de privacidad</a>.
+      </label>
+    </div>
+    <button class="btn btn--primary btn--block" type="submit">Pedir visita por WhatsApp</button>
+    <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+    <a class="link-arrow" data-form-fallback href="#" hidden>Abrir WhatsApp manualmente</a>
+    <p class="form__note">Es una solicitud: la visita queda en firme cuando confirmamos fecha, hora y costo por WhatsApp.</p>
+  </div>
+</form>""".format(rel=ctx["rel"])
+
+
+def visit_body(ctx):
+    rel = ctx["rel"]
+    hero = page_hero(
+        ctx,
+        [("Inicio", rel + "index.html"), ("Visita en sitio", "")],
+        "Soacha · Bosa · Bogotá",
+        "Visita en sitio: revisamos tu casa contigo",
+        "Antes de pagar planos o comprar material, vamos al predio, vemos cómo está construido y te explicamos qué conviene hacer primero.",
+        actions='<a class="btn btn--primary" href="#cotizar">Pedir una visita</a>\n          '
+        '<a class="btn btn--ghost" href="{0}diagnostico.html">Hacer el diagnóstico rápido</a>'.format(rel),
+    )
+    form = """<section class="section section--paper" aria-labelledby="visita-form-title">
+  <div class="container">
+    <div class="split">
+      <div class="reveal">
+        <p class="eyebrow">Agenda</p>
+        <h2 id="visita-form-title">Dinos cuándo te sirve</h2>
+        <ul class="checklist mt-2">
+          <li>Nos escribes con el barrio y el día que prefieres.</li>
+          <li>Confirmamos fecha, hora, alcance y costo antes de ir.</li>
+          <li>Revisamos el predio contigo y definimos el siguiente paso.</li>
+        </ul>
+        <div class="callout"><strong>Un consejo:</strong> envía fotos de la fachada, la placa y la cubierta. A veces resuelven la duda sin necesidad de visita.</div>
+      </div>
+      <div class="reveal" id="cotizar">
+        {form}
+      </div>
+    </div>
+  </div>
+</section>""".format(form=visit_form(ctx))
+    return "\n\n".join(
+        [hero, form]
+        + [zone_block_section({"slug": "visita"}, i + 2, b) for i, b in enumerate(VISITA_BLOCKS, start=1)]
+        + [faq_section(ctx, VISITA_FAQ, "Preguntas sobre la visita")]
+    )
+
+
+DIAGNOSTICO = [
+    ("municipio", "¿Dónde está el predio?", [
+        ("soacha", "Soacha"), ("bosa", "Bosa"), ("bogota", "Otra localidad de Bogotá"), ("otro", "Otro municipio")]),
+    ("objetivo", "¿Qué quieres hacer?", [
+        ("ampliar", "Construir otro piso o ampliar"), ("reconocer", "Poner en regla lo que ya construí"),
+        ("nueva", "Construir desde cero"), ("redes", "Arreglar tuberías o humedades")]),
+    ("barrio", "¿El barrio está legalizado?", [("si", "Sí"), ("no", "No"), ("nose", "No lo sé")]),
+    ("pisos", "¿Cuántos pisos hay hoy?", [
+        ("0", "Es un lote"), ("1", "1 piso"), ("2", "2 pisos"), ("3", "3 pisos"), ("4", "4 o más")]),
+    ("licencia", "¿La construcción tiene licencia?", [("si", "Sí"), ("no", "No"), ("nose", "No lo sé"), ("lote", "Es un lote")]),
+]
+
+
+def diagnosis_body(ctx):
+    rel = ctx["rel"]
+    hero = page_hero(
+        ctx,
+        [("Inicio", rel + "index.html"), ("Diagnóstico rápido", "")],
+        "5 preguntas · Sin registro",
+        "¿Qué necesita tu casa: licencia, reconocimiento o una visita?",
+        "Responde cinco preguntas y te mostramos por dónde empezar. No pedimos tu nombre ni tu teléfono.",
+        actions='<a class="btn btn--primary" href="#diagnostico">Empezar</a>',
+    )
+    groups = "\n".join(
+        """      <fieldset class="quiz__group">
+        <legend>{n}. {q}</legend>
+        <div class="quiz__options">
+{opts}
+        </div>
+      </fieldset>""".format(
+            n=n,
+            q=esc(q),
+            opts="\n".join(
+                '          <label class="quiz__option"><input type="radio" name="{k}" value="{v}" required><span>{t}</span></label>'.format(
+                    k=k, v=v, t=esc(t)
+                )
+                for v, t in options
+            ),
+        )
+        for n, (k, q, options) in enumerate(DIAGNOSTICO, start=1)
+    )
+    quiz = """<section class="section section--paper" id="diagnostico" aria-label="Diagnóstico rápido">
+  <div class="container container--narrow">
+    <form class="form-card quiz" data-quiz data-rel="{rel}">
+{groups}
+      <button class="btn btn--primary btn--block" type="submit">Ver por dónde empezar</button>
+      <noscript><p class="form__note">Para ver el resultado necesitas activar JavaScript. También puedes escribirnos por WhatsApp.</p></noscript>
+    </form>
+    <div class="form-card quiz-result" data-quiz-result hidden>
+      <p class="eyebrow">Tu punto de partida</p>
+      <h2 tabindex="-1" data-quiz-title></h2>
+      <p data-quiz-text></p>
+      <ul class="checklist mt-2" data-quiz-list></ul>
+      <div class="quiz-result__actions">
+        <a class="btn btn--wa" data-quiz-wa href="#" target="_blank" rel="noopener">Enviar mi caso por WhatsApp</a>
+        <a class="btn btn--primary" data-quiz-visit href="{rel}visita.html#cotizar">Pedir una visita</a>
+      </div>
+      <p class="mt-2"><a class="link-arrow" data-quiz-guide href="#">Leer la guía</a></p>
+      <p class="form__note">Es una orientación general, no un concepto técnico ni jurídico. La respuesta definitiva depende del predio, la norma vigente y la autoridad competente.</p>
+    </div>
+  </div>
+</section>""".format(rel=rel, groups=groups)
+    return "\n\n".join([hero, quiz, cta_band(ctx, form_href=rel + "visita.html")])
+
+
+def visit_section(ctx, city=""):
+    """Franja con los dos caminos de entrada: diagnóstico y visita."""
+    rel = ctx["rel"]
+    href = rel + "visita.html" + ("?ciudad=" + city if city else "") + "#cotizar"
+    return """<section class="section" aria-labelledby="visita-title">
+  <div class="container">
+    <div class="split">
+      <div class="reveal">
+        <p class="eyebrow">Visita en sitio</p>
+        <h2 id="visita-title">Vamos a tu casa antes de que gastes en planos</h2>
+        <p class="section-lede">Revisamos contigo la estructura a la vista, las tuberías y los papeles, y te decimos qué conviene hacer primero.</p>
+        <p class="mt-2"><a class="btn btn--primary" href="{href}">Pedir una visita</a></p>
+      </div>
+      <div class="form-card reveal">
+        <p class="eyebrow">¿Aún no estás seguro?</p>
+        <h3>Haz el diagnóstico rápido</h3>
+        <p>Cinco preguntas para saber si tu caso empieza por licencia, reconocimiento, legalización del barrio o tuberías. Sin dejar tus datos.</p>
+        <a class="link-arrow" href="{rel}diagnostico.html">Hacer el diagnóstico</a>
+      </div>
+    </div>
+  </div>
+</section>""".format(href=esc(href), rel=rel)
 
 
 PRIVACY_SECTIONS = [
@@ -2313,6 +2567,52 @@ def build():
     )
     write("empresas.html", page(ctx, business_body(ctx)))
 
+    for slug, crumb, title, description, body_fn, faq in (
+        (
+            "visita",
+            "Visita en sitio",
+            "Visita técnica a tu casa en Soacha y Bosa | Arqtwan",
+            "Pide una visita en sitio en Soacha, Bosa o Bogotá. Revisamos estructura a la vista, "
+            "tuberías y papeles antes de que gastes en planos o materiales.",
+            visit_body,
+            VISITA_FAQ,
+        ),
+        (
+            "diagnostico",
+            "Diagnóstico rápido",
+            "¿Tu casa necesita licencia? Diagnóstico rápido | Arqtwan",
+            "Responde 5 preguntas y descubre si tu casa en Soacha o Bogotá necesita licencia, "
+            "reconocimiento o una visita técnica. Sin registro.",
+            diagnosis_body,
+            None,
+        ),
+    ):
+        seo_title, seo_description = seo_for(data, slug, title, description)
+        url = base + "/" + slug + ".html"
+        graph = [
+            {
+                "@type": "WebPage",
+                "@id": url + "#page",
+                "url": url,
+                "name": seo_title,
+                "inLanguage": "es-CO",
+                "about": {"@id": base + "/#organization"},
+            },
+            breadcrumb_node(site, [("Inicio", base + "/"), (crumb, url)]),
+        ]
+        if faq:
+            graph.append(faq_node(faq))
+        ctx = make_ctx(
+            data,
+            slug + ".html",
+            slug,
+            seo_title,
+            seo_description,
+            jsonld={"@context": "https://schema.org", "@graph": graph},
+            wa_message=WA_VISITA,
+        )
+        write(slug + ".html", page(ctx, body_fn(ctx)))
+
     privacidad_title, privacidad_description = seo_for(
         data,
         "privacidad",
@@ -2364,7 +2664,7 @@ def build():
         [""]
         + ["zonas/" + z["slug"] + ".html" for z in data.get("zones", [])]
         + ["guias/" + g["slug"] + ".html" for g in data["guides"]]
-        + ["empresas.html", "proyectos.html", "contacto.html", "privacidad.html"]
+        + ["visita.html", "diagnostico.html", "empresas.html", "proyectos.html", "contacto.html", "privacidad.html"]
         + ["servicios/" + s["slug"] + ".html" for s in services]
     )
     entries = "\n".join(

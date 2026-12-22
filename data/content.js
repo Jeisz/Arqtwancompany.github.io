@@ -731,7 +731,7 @@ window.ARQTWAN = {
         },
         {
           "q": "¿Tienen oficina en Bosa?",
-          "a": "No publicamos una sede física en la localidad. Atendemos con visitas al predio y trabajo documental, y coordinamos las reuniones en el sitio del proyecto o de forma remota."
+          "a": "Sí. Estamos en la Carrera 83A # 72-03 Sur, en Bosa, con cita previa por WhatsApp. También hacemos visitas en sitio para revisar el predio contigo."
         }
       ],
       "links": [
