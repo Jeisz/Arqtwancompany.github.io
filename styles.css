@@ -622,6 +622,18 @@ strong {
   object-fit: cover;
 }
 
+/* El video va encima de su primer cuadro y aparece solo cuando ya se mueve. */
+.hero__media .hero__video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.hero__media .hero__video.is-playing {
+  opacity: 1;
+}
+
 .hero__scrim {
   position: absolute;
   inset: 0;

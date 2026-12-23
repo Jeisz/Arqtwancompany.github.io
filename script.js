@@ -64,23 +64,54 @@
     on(window, "scroll", onScroll, { passive: true });
   }
 
-  /* ---------- Video de portada (solo escritorio) ----------
-     El video no se descarga hasta que se pide. En movil y con
-     prefers-reduced-motion se muestra solo el poster: mejor LCP
-     y menos consumo de datos. */
+  /* ---------- Video de portada ----------
+     La imagen de fondo es el primer cuadro del video. El video se
+     descarga despues de cargar la pagina, en version liviana para
+     celular, y aparece solo cuando ya esta en movimiento. Con
+     prefers-reduced-motion o ahorro de datos queda la imagen. */
   function initHeroVideo() {
     var video = $("[data-hero-video]");
-    if (!video) return;
-    if (reduceMotion) return;
-    if (!window.matchMedia || !window.matchMedia("(min-width: 761px)").matches) return;
+    if (!video || reduceMotion) return;
+    if (navigator.connection && navigator.connection.saveData) return;
 
-    video.setAttribute("autoplay", "");
-    var started = video.play();
-    if (started && typeof started.catch === "function") {
-      started.catch(function () {
-        /* Si el navegador bloquea la reproduccion, queda el poster. */
-      });
+    var small = window.matchMedia && window.matchMedia("(max-width: 760px)").matches;
+    var visible = true;
+
+    function play() {
+      if (!visible || doc.hidden || !video.paused) return;
+      var started = video.play();
+      if (started && typeof started.catch === "function") {
+        started.catch(function () {
+          /* Bloqueado (por ejemplo, ahorro de bateria): se reintenta al tocar. */
+        });
+      }
     }
+
+    function start() {
+      video.muted = true;
+      video.src = video.getAttribute(small ? "data-src-mobile" : "data-src");
+      play();
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          visible = entries[entries.length - 1].isIntersecting;
+          if (visible) play();
+          else video.pause();
+        }).observe(video);
+      }
+      on(doc, "visibilitychange", play);
+      on(doc, "touchend", play, { passive: true });
+      on(doc, "click", play);
+    }
+
+    on(video, "timeupdate", function () {
+      if (video.currentTime > 0) video.classList.add("is-playing");
+    });
+    on(video, "error", function () {
+      video.classList.remove("is-playing");
+    });
+
+    if (doc.readyState === "complete") start();
+    else on(window, "load", start);
   }
 
   /* ---------- Navegacion ---------- */

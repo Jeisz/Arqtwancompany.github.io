@@ -537,9 +537,11 @@ def hero_home(ctx):
     )
     return """<section class="hero" aria-labelledby="hero-title">
   <div class="hero__media">
-    <video class="hero__video" muted loop playsinline preload="none" poster="{rel}assets/img/hero-poster.jpg" aria-hidden="true" tabindex="-1" data-hero-video>
-      <source src="{rel}assets/video/hero.mp4" type="video/mp4">
-    </video>
+    <picture>
+      <source media="(max-width: 760px)" srcset="{rel}assets/img/hero-mobile.jpg" width="576" height="960">
+      <img src="{rel}assets/img/hero-poster.jpg" width="1600" height="900" alt="" fetchpriority="high">
+    </picture>
+    <video class="hero__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-hero-video data-src="{rel}assets/video/hero.mp4" data-src-mobile="{rel}assets/video/hero-mobile.mp4"></video>
   </div>
   <div class="hero__scrim"></div>
   <div class="hero__grain"></div>
@@ -2408,7 +2410,6 @@ def build():
         home_title,
         home_description,
         jsonld=home_jsonld,
-        preload_image="assets/img/hero-poster.jpg",
     )
     write("index.html", page(ctx, home_body(ctx)))
 
