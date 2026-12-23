@@ -27,13 +27,13 @@ window.ARQTWAN = {
       "lng": -74.1956639,
       "mapUrl": "https://maps.google.com/?cid=2189428743023989098"
     },
-    "serviceArea": "Bogotá · Bosa · Soacha · Colombia",
+    "serviceArea": "Bosa · Kennedy · Soacha · Bogotá",
     "hours": "Lunes a viernes · 8:00 a.m. a 6:00 p.m.",
     "experienceYears": "10",
     "ogImage": "assets/img/og-arqtwan.jpg",
     "repo": "Jeisz/Arqtwancompany.github.io",
     "hero": {
-      "kicker": "Soacha · Bosa · Bogotá",
+      "kicker": "Soacha · Bosa · Kennedy · Bogotá",
       "title": "Licencias, segundos pisos y tuberías para tu casa",
       "titleEm": "para tu casa",
       "lede": "Vamos a tu casa, revisamos la norma y la estructura, y te decimos qué hacer primero. Después nos encargamos de los planos, la licencia y la obra."
@@ -42,7 +42,7 @@ window.ARQTWAN = {
   "seo": {
     "home": {
       "title": "Licencias y arquitectura en Bogotá, Bosa y Soacha | Arqtwan",
-      "description": "Licencias de construcción, diseño arquitectónico y estructural, planos y obra en Bogotá, Bosa y Soacha. Un solo equipo técnico para tu proyecto."
+      "description": "Licencias de construcción, diseño arquitectónico y estructural, planos y obra en Bosa, Kennedy, Soacha y Bogotá. Un solo equipo técnico."
     },
     "proyectos": {
       "title": "Proyectos | Arqtwan arquitectura e ingeniería",
@@ -741,6 +741,84 @@ window.ARQTWAN = {
         "construccion"
       ],
       "nearby": [
+        "soacha",
+        "kennedy"
+      ]
+    },
+    {
+      "slug": "kennedy",
+      "name": "Kennedy",
+      "place": "Localidad 8 · Tintal y Castilla",
+      "kicker": "Cobertura · Bogotá D.C.",
+      "h1": "Licencias, remodelación y tuberías en Kennedy, Tintal y Castilla",
+      "lede": "Vamos a tu casa o apartamento en Kennedy, localidad 8 de Bogotá. Revisamos qué puedes hacer, si necesitas licencia y en qué estado están la estructura y las tuberías.",
+      "summary": "Licencias, remodelación y tuberías en Kennedy, Tintal y Castilla, localidad 8 de Bogotá.",
+      "metaTitle": "Licencias y remodelación en Kennedy y Castilla | Arqtwan",
+      "metaDescription": "Licencias de construcción, remodelación y tuberías en Kennedy, Tintal y Castilla. Visita en sitio a casas y apartamentos en la localidad 8 de Bogotá.",
+      "plate": "assets/img/plate-remodelacion.svg",
+      "alt": "Lámina técnica ilustrativa de Arqtwan sobre remodelación de vivienda",
+      "note": "La imagen de esta página es una lámina ilustrativa de Arqtwan y no corresponde a un proyecto ejecutado en la localidad.",
+      "waMessage": "Hola Arqtwan, tengo un inmueble en Kennedy y quiero revisar qué se puede hacer.\n- Barrio (Castilla, Tintal u otro): \n- ¿Es casa o apartamento?: \n- Qué quiero hacer: ",
+      "intro": [
+        "Kennedy es la localidad 8 de Bogotá y sus barrios no se parecen entre sí. Castilla empezó a construirse en los años sesenta, según la Secretaría Distrital de Planeación, así que allí muchas consultas son sobre casas con años de uso, ampliaciones y redes antiguas. En Tintal hay muchos conjuntos residenciales, donde lo habitual es remodelar un apartamento sin afectar a los vecinos.",
+        "Por eso no empezamos por el diseño. Primero confirmamos si es casa o apartamento, qué se construyó con licencia y qué permite la norma en esa dirección. Con esa información te decimos si basta con una remodelación o si necesitas tramitar una licencia."
+      ],
+      "blocks": [
+        {
+          "title": "Apartamentos en Tintal y Castilla: qué necesita licencia",
+          "text": "La norma nacional distingue entre arreglar y modificar. No necesitan licencia los arreglos que no tocan la estructura ni la distribución interior:",
+          "items": [
+            "Cambiar pisos, enchapes, cielorrasos y pintura.",
+            "Cambiar, mejorar o ampliar redes de agua, desagüe, electricidad o gas.",
+            "Sí necesita licencia variar el diseño arquitectónico o la estructura, por ejemplo al mover o quitar muros.",
+            "En un conjunto también debes cumplir el reglamento de propiedad horizontal. Consulta a la administración antes de empezar."
+          ]
+        },
+        {
+          "title": "Casas en Castilla y otros barrios de Kennedy",
+          "text": "En una casa con varias décadas, la fachada puede verse bien y el problema estar adentro. Antes de ampliar o remodelar revisamos:",
+          "items": [
+            "Señales visibles en columnas, placas, muros y cubierta.",
+            "Humedades, bajantes y tuberías que ya cumplieron su vida útil.",
+            "Licencia y planos anteriores, si existen.",
+            "Diferencias entre lo construido y lo aprobado."
+          ]
+        },
+        {
+          "title": "Segundo piso o ampliación en Kennedy",
+          "text": "Aumentar el área construida necesita licencia de ampliación. La altura permitida cambia según el sector, así que la consultamos con la dirección exacta. También revisamos si la estructura soporta el peso nuevo antes de que compres material."
+        },
+        {
+          "title": "Predios cerca de los humedales y del río",
+          "text": "En Castilla están los humedales del Burro y de Techo, y el río Fucha pasa por el norte de la localidad. Si tu predio está cerca, conviene confirmar primero si tiene restricciones ambientales o de riesgo, porque pueden limitar lo que se construye."
+        }
+      ],
+      "faq": [
+        {
+          "q": "¿Atienden en Tintal y Castilla?",
+          "a": "Sí. Hacemos visitas en sitio en Tintal, Castilla y otros barrios de Kennedy, de lunes a viernes. Nuestra oficina está en Bosa, en la Carrera 83A # 72-03 Sur."
+        },
+        {
+          "q": "¿Necesito licencia para cambiar las tuberías de mi apartamento?",
+          "a": "Por regla general, no, si no tocas la estructura ni la distribución. Pero debes cumplir el reglamento del conjunto, y las tuberías comunes no se intervienen sin la administración."
+        },
+        {
+          "q": "¿Puedo tumbar un muro para ampliar la sala o la cocina?",
+          "a": "Primero hay que saber si el muro es parte de la estructura. Aunque no lo sea, cambiar la distribución necesita licencia de modificación. No lo derribes antes de que lo revise un profesional."
+        },
+        {
+          "q": "Mi casa en Kennedy no tiene licencia, ¿qué puedo hacer?",
+          "a": "Puede aplicar un reconocimiento de edificación si la casa se terminó antes de julio de 2012 y el uso está permitido. Algunas viviendas de interés social en barrios legalizados pueden hacerlo gratis con la Caja de la Vivienda Popular."
+        }
+      ],
+      "links": [
+        "remodelacion",
+        "redes",
+        "licencias",
+        "ampliacion"
+      ],
+      "nearby": [
+        "bosa",
         "soacha"
       ]
     }

@@ -48,7 +48,7 @@ home = open(os.path.join(root, 'index.html'), encoding='utf-8').read()
 for token in ['brand-mark-96.png', 'preload" as="image"', 'fetchpriority="high"',
               'preload="none"', 'hasOfferCatalog', 'knowsAbout', 'contactPoint',
               'servicios/estructural.html',
-              'zonas/bosa.html', 'zonas/soacha.html', 'localidad 7']:
+              'zonas/bosa.html', 'zonas/soacha.html', 'zonas/kennedy.html', 'localidad 7']:
     if token not in home:
         problems.append('index.html: falta ' + token)
 
@@ -89,6 +89,7 @@ if os.path.isdir(os.path.join(root, 'admin')):
 
 # --- paginas locales: contenido propio y presencia en sitemap ---
 zonas = {
+    'zonas/kennedy.html': ['localidad 8', 'tintal', 'castilla', 'licencia'],
     'zonas/bosa.html': ['localidad 7', 'reconocimiento de edificaci', 'segundos pisos', 'bogot'],
     'zonas/soacha.html': ['cundinamarca', 'legalizaci', 'la norma que aplica es la de soacha'],
 }

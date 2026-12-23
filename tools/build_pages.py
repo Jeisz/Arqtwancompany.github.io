@@ -904,6 +904,22 @@ def local_form_section(ctx, city, service=""):
     )
 
 
+def zone_guides(ctx, z):
+    """Guias de la zona. Kennedy usa la de Bosa: es la misma norma de Bogota."""
+    own = [g for g in ctx["guides"] if g["zone"] == z["slug"]]
+    if own or z["slug"] != "kennedy":
+        return own
+    return [
+        dict(
+            g,
+            card="Mi casa en Kennedy no tiene licencia",
+            cardText="La norma es la misma de Bosa: mira la fecha que decide tu caso.",
+        )
+        for g in ctx["guides"]
+        if g["slug"] == "casa-sin-licencia-bosa"
+    ]
+
+
 def guides_section(ctx, guides, eyebrow, title, lede="", paper=False):
     if not guides:
         return ""
@@ -1164,14 +1180,14 @@ def zones_section(ctx, lede=None, title="Dónde atendemos", service=None):
     if lede is None:
         if service:
             lede = (
-                "Revisamos casos de {0} en predios de Soacha y Bosa, y atendemos proyectos "
+                "Revisamos casos de {0} en predios de Soacha, Bosa y Kennedy, y atendemos proyectos "
                 "en Bogotá y otras zonas del país según la logística de cada obra.".format(
                     str(service).lower()
                 )
             )
         else:
             lede = (
-                "Priorizamos Soacha (Cundinamarca) y Bosa (Bogotá D.C.). Si tu predio está "
+                "Priorizamos Soacha (Cundinamarca), Bosa y Kennedy (Bogotá D.C.). Si tu predio está "
                 "en otra zona de Bogotá o del país, escríbenos y confirmamos la viabilidad "
                 "de acompañarte."
             )
@@ -1319,7 +1335,7 @@ def zone_body(ctx, z):
         hero,
         guides_section(
             ctx,
-            [g for g in ctx["guides"] if g["zone"] == z["slug"]],
+            zone_guides(ctx, z),
             "Empieza aquí",
             "¿Cuál se parece a tu caso?",
             "Respuestas claras con la norma vigente en " + name + ".",
@@ -1771,7 +1787,7 @@ VISITA_FAQ = [
     },
     {
         "q": "¿A qué zonas van?",
-        "a": "Principalmente a Soacha, Bosa y otras localidades de Bogotá. Si tu predio está en otro municipio, escríbenos y te decimos si podemos ir.",
+        "a": "Principalmente a Soacha, Bosa y Kennedy, incluidos Tintal y Castilla, y a otras localidades de Bogotá. Si tu predio está en otro municipio, escríbenos y te decimos si podemos ir.",
     },
     {
         "q": "¿Quién debe estar presente?",
@@ -1804,6 +1820,7 @@ def visit_form(ctx):
           <option value="">Elige una opción</option>
           <option value="Soacha">Soacha</option>
           <option value="Bosa">Bosa</option>
+          <option value="Kennedy">Kennedy (Tintal, Castilla y otros)</option>
           <option value="Otra localidad de Bogotá">Otra localidad de Bogotá</option>
           <option value="Otro municipio">Otro municipio</option>
         </select>
@@ -1856,7 +1873,7 @@ def visit_body(ctx):
     hero = page_hero(
         ctx,
         [("Inicio", rel + "index.html"), ("Visita en sitio", "")],
-        "Soacha · Bosa · Bogotá",
+        "Soacha · Bosa · Kennedy · Bogotá",
         "Visita en sitio: revisamos tu casa contigo",
         "Antes de pagar planos o comprar material, vamos al predio, vemos cómo está construido y te explicamos qué conviene hacer primero.",
         actions='<a class="btn btn--primary" href="#cotizar">Pedir una visita</a>\n          '
@@ -1890,7 +1907,7 @@ def visit_body(ctx):
 
 DIAGNOSTICO = [
     ("municipio", "¿Dónde está el predio?", [
-        ("soacha", "Soacha"), ("bosa", "Bosa"), ("bogota", "Otra localidad de Bogotá"), ("otro", "Otro municipio")]),
+        ("soacha", "Soacha"), ("bosa", "Bosa"), ("kennedy", "Kennedy"), ("bogota", "Otra localidad de Bogotá"), ("otro", "Otro municipio")]),
     ("objetivo", "¿Qué quieres hacer?", [
         ("ampliar", "Construir otro piso o ampliar"), ("reconocer", "Poner en regla lo que ya construí"),
         ("nueva", "Construir desde cero"), ("redes", "Arreglar tuberías o humedades")]),
@@ -2174,6 +2191,7 @@ def org_node(site, services=None):
             {"@type": "Country", "name": "Colombia"},
             {"@type": "City", "name": "Bogotá"},
             {"@type": "AdministrativeArea", "name": "Bosa, Bogotá D.C."},
+            {"@type": "AdministrativeArea", "name": "Kennedy, Bogotá D.C."},
             {"@type": "City", "name": "Soacha"},
             {"@type": "AdministrativeArea", "name": "Cundinamarca"},
         ],
@@ -2610,8 +2628,8 @@ def build():
         (
             "visita",
             "Visita en sitio",
-            "Visita técnica a tu casa en Soacha y Bosa | Arqtwan",
-            "Pide una visita en sitio en Soacha, Bosa o Bogotá. Revisamos estructura a la vista, "
+            "Visita técnica en Soacha, Bosa y Kennedy | Arqtwan",
+            "Pide una visita en sitio en Soacha, Bosa o Kennedy. Revisamos estructura a la vista, "
             "tuberías y papeles antes de que gastes en planos o materiales.",
             visit_body,
             VISITA_FAQ,

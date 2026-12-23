@@ -381,9 +381,9 @@
       }
     }
 
-    if (a.objetivo === "reconocer" && (a.municipio === "bosa" || a.municipio === "bogota")) {
+    if (a.objetivo === "reconocer" && (a.municipio === "bosa" || a.municipio === "kennedy" || a.municipio === "bogota")) {
       r.guide = "guias/casa-sin-licencia-bosa.html";
-      r.guideText = "Leer la guía de casa sin licencia en Bosa";
+      r.guideText = a.municipio === "bosa" ? "Leer la guía de casa sin licencia en Bosa" : "Leer la guía de Bosa: aplica la misma norma de Bogotá";
     }
 
     if (a.barrio === "no") {
@@ -517,7 +517,7 @@
       var guide = $("[data-quiz-guide]", box);
       guide.href = rel + r.guide;
       guide.textContent = r.guideText;
-      var cities = { soacha: "Soacha", bosa: "Bosa", bogota: "Otra localidad de Bogotá", otro: "Otro municipio" };
+      var cities = { soacha: "Soacha", bosa: "Bosa", kennedy: "Kennedy", bogota: "Otra localidad de Bogotá", otro: "Otro municipio" };
       $("[data-quiz-visit]", box).href =
         rel + "visita.html?ciudad=" + encodeURIComponent(cities[answers.municipio] || "") + "#cotizar";
 
