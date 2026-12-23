@@ -957,6 +957,22 @@ GUIDE_SOURCES = {
         "Ministerio de Vivienda: concepto sobre reconocimiento de edificaciones",
         "https://www.minvivienda.gov.co/sites/default/files/conceptos_juridicos/2022ee0076569_td.pdf",
     ),
+    "decreto1333": (
+        "Decreto 1333 de 2020: reconocimiento de edificaciones",
+        "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=143009",
+    ),
+    "pot_bogota": (
+        "Decreto 555 de 2021, POT de Bogotá: artículos 336 y 590",
+        "https://compilacionjuridica.shd.gov.co/compilacion/docs/d_alcabog_0555_2021.htm",
+    ),
+    "cvp": (
+        "Alcaldía de Bogotá: reconocimiento gratuito con la Caja de la Vivienda Popular",
+        "https://bogota.gov.co/mi-ciudad/habitat/2026-12/familias-bogotanas-reciben-el-reconocimiento-oficial-de-sus-viviendas",
+    ),
+    "circular48": (
+        "Secretaría Distrital de Planeación: Circular 48 de 2023",
+        "https://www.sdp.gov.co/sites/default/files/circular_48_2023.pdf",
+    ),
     "curaduria1": ("Curaduría Urbana 1 de Soacha", "https://curaduria1soacha.com/tramites/"),
     "curaduria2": ("Curaduría Urbana 2 de Soacha", "https://cu2soacha.com/"),
 }
@@ -1054,8 +1070,8 @@ def home_body(ctx):
             ctx,
             ctx["guides"],
             "Guías para propietarios",
-            "¿Tu casa está en Soacha?",
-            "Soacha estrenó plan de ordenamiento en 2026. Empieza por la pregunta que más se parece a tu caso.",
+            "¿Tu casa está en Soacha o en Bosa?",
+            "Empieza por la pregunta que más se parece a tu caso. Soacha estrenó plan de ordenamiento en 2026.",
         ),
         zones_section(ctx),
         process_section(ctx),

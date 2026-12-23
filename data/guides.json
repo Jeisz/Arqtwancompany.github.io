@@ -64,14 +64,17 @@
         "a": "Se consulta en los mapas oficiales del POT con la ubicación exacta del predio. También se puede pedir un concepto en una curaduría urbana de Soacha. Si nos escribes con la dirección, te orientamos sobre cómo revisarlo."
       }
     ],
-    "sources": ["acuerdo29", "decreto1448"]
+    "sources": [
+      "acuerdo29",
+      "decreto1448"
+    ]
   },
   {
     "slug": "segundo-piso-soacha",
     "zone": "soacha",
     "service": "ampliacion",
     "name": "Segundo piso en Soacha",
-    "card": "Quiero hacer un segundo o tercer piso",
+    "card": "Quiero hacer otro piso en Soacha",
     "cardText": "Licencia, estructura y pasos antes de comprar material.",
     "h1": "Segundo piso en Soacha: licencia, estructura y pasos",
     "lede": "Agregar un piso exige dos respuestas antes de empezar: si la norma de Soacha lo permite en tu predio y si tu casa lo resiste.",
@@ -128,14 +131,19 @@
         "a": "La norma nacional da a la curaduría hasta 45 días hábiles para decidir, prorrogables hasta por la mitad de ese tiempo. El plazo se suspende mientras respondes las observaciones, por eso importa radicar completo."
       }
     ],
-    "sources": ["acuerdo29", "decreto1077", "curaduria1", "curaduria2"]
+    "sources": [
+      "acuerdo29",
+      "decreto1077",
+      "curaduria1",
+      "curaduria2"
+    ]
   },
   {
     "slug": "casa-sin-licencia-soacha",
     "zone": "soacha",
     "service": "licencias",
     "name": "Casa sin licencia en Soacha",
-    "card": "Mi casa se construyó sin licencia",
+    "card": "Mi casa en Soacha no tiene licencia",
     "cardText": "Cuándo se puede reconocer y cuándo el trámite es gratuito.",
     "h1": "Casa construida sin licencia en Soacha: cómo ponerla en regla",
     "lede": "El trámite se llama reconocimiento de edificación. No siempre procede, y en algunos casos el municipio lo hace gratis. Aquí te decimos cómo distinguirlo.",
@@ -145,7 +153,7 @@
     "blocks": [
       {
         "title": "La respuesta corta",
-        "text": "Una casa terminada sin licencia puede regularizarse con un reconocimiento de edificación si el barrio está legalizado, el uso está permitido y la construcción cumple la antigüedad que exige la ley nacional. Si el barrio no está legalizado, el reconocimiento no procede todavía."
+        "text": "Una casa terminada sin licencia puede regularizarse con un reconocimiento de edificación si el barrio está legalizado, el uso está permitido y la construcción cumple la antigüedad que exige la ley nacional: por regla general, terminada antes de julio de 2012. Si el barrio no está legalizado, el reconocimiento no procede todavía."
       },
       {
         "title": "Antes de pagar: revisa si te corresponde gratis",
@@ -159,7 +167,7 @@
           "El predio está en suelo de protección o en zona de riesgo no mitigable.",
           "La construcción ocupa espacio público.",
           "El uso actual no está permitido en ese sector.",
-          "La construcción es muy reciente y no cumple la antigüedad exigida."
+          "La construcción se terminó después de julio de 2012 y no hay una orden judicial o administrativa que exija reconocerla."
         ]
       },
       {
@@ -192,6 +200,86 @@
         "a": "No. La decisión es de la autoridad competente. Nuestro trabajo es decirte antes si el caso tiene sentido y preparar bien el expediente."
       }
     ],
-    "sources": ["acuerdo29", "minvivienda", "curaduria1", "curaduria2"]
+    "sources": [
+      "acuerdo29",
+      "minvivienda",
+      "curaduria1",
+      "curaduria2"
+    ]
+  },
+  {
+    "slug": "casa-sin-licencia-bosa",
+    "zone": "bosa",
+    "service": "licencias",
+    "name": "Casa sin licencia en Bosa",
+    "card": "Mi casa en Bosa no tiene licencia",
+    "cardText": "La fecha que decide tu caso y cuándo el trámite es gratis.",
+    "h1": "Mi casa en Bosa no tiene licencia: qué puedo hacer",
+    "lede": "El trámite se llama reconocimiento de edificación. Depende sobre todo de cuándo se terminó la casa y de si el barrio está legalizado. Para algunas familias es gratis.",
+    "metaTitle": "Casa sin licencia en Bosa: cómo reconocerla | Arqtwan",
+    "metaDescription": "Cómo poner en regla una casa sin licencia en Bosa: fecha límite de construcción, trámite gratuito con la Caja de la Vivienda Popular y documentos.",
+    "waMessage": "Hola Arqtwan, mi casa en Bosa no tiene licencia y quiero saber si se puede reconocer.\n- Barrio: \n- Año en que se terminó: \n- Número de pisos: \n- ¿El barrio está legalizado?: ",
+    "blocks": [
+      {
+        "title": "La respuesta corta",
+        "text": "Puedes pedir el reconocimiento si la casa se terminó antes de julio de 2012 y si el uso que tiene está permitido en ese sector. En Bogotá la casa se puede reconocer con la altura y el volumen que ya tiene, aunque puede que debas reforzar la estructura."
+      },
+      {
+        "title": "La fecha que más importa: julio de 2012",
+        "text": "La ley nacional exige que la construcción se haya terminado por lo menos cinco años antes de que empezara a regir la Ley 1848, en julio de 2017. No basta con que la casa tenga hoy cinco años. La excepción es que un juez o una autoridad ordene el reconocimiento. Al pedir el trámite, la antigüedad se declara bajo juramento, así que la fecha debe ser la real."
+      },
+      {
+        "title": "Antes de pagar: revisa si te corresponde gratis",
+        "text": "Si tu casa es vivienda de interés social y está en un barrio legalizado, el reconocimiento no tiene costo. En Bogotá lo hace la Caja de la Vivienda Popular con su Curaduría Pública Social, que también ayuda con el levantamiento de planos y el peritaje. No necesitas intermediarios: pregunta allí primero."
+      },
+      {
+        "title": "Cuándo no se puede reconocer",
+        "text": "La norma nacional no lo permite, en toda la casa o en una parte, cuando:",
+        "items": [
+          "Está en suelo de protección, salvo zonas con manejo ambiental especial.",
+          "Está en zona de alto riesgo no mitigable.",
+          "Ocupa espacio público o el predio está afectado por una obra pública.",
+          "El uso actual no está permitido en ese sector.",
+          "El predio está en litigio: hay que esperar a que se resuelva."
+        ]
+      },
+      {
+        "title": "Qué piden y cuánto se demora",
+        "text": "Además de los documentos del predio y del propietario, el expediente lleva el formulario nacional y estos soportes. El plazo máximo para decidir es de 45 días hábiles, y si se vence no significa que quedó aprobado.",
+        "items": [
+          "Plano de lo construido, firmado por un arquitecto.",
+          "Peritaje sobre la estabilidad de la casa, firmado por un ingeniero civil.",
+          "Declaración de la antigüedad de la construcción."
+        ]
+      },
+      {
+        "title": "Si hay que reforzar la casa",
+        "text": "El reconocimiento puede exigir obras de reforzamiento. En ese caso da 24 meses para hacerlas, con una posible prórroga de 12 meses. Por eso conviene conocer el estado de la estructura antes de radicar y no después."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Hice el segundo piso después de 2012, ¿se puede reconocer?",
+        "a": "Por regla general, no con este trámite. Hay que revisar por separado lo que se construyó antes y después de esa fecha, y consultar qué opción permite la norma para la parte nueva. No pagues planos hasta tener esa respuesta."
+      },
+      {
+        "q": "¿Cómo sé si mi barrio en Bosa está legalizado?",
+        "a": "Pregunta en la Secretaría Distrital de Planeación con la dirección o el CHIP del predio. Si el barrio no está legalizado, no aplica el trámite gratuito y hay que revisar el caso con más cuidado."
+      },
+      {
+        "q": "Si no me corresponde gratis, ¿quién hace el trámite?",
+        "a": "Se radica en una curaduría urbana y genera los mismos cobros de una licencia de construcción, aparte de los planos y el peritaje. Nosotros preparamos el expediente; la decisión es de la curaduría."
+      },
+      {
+        "q": "¿El reconocimiento me deja construir otro piso?",
+        "a": "No. Solo pone en regla lo que ya existe. Para subir otro piso necesitas una licencia de ampliación que cumpla la norma actual."
+      }
+    ],
+    "sources": [
+      "decreto1333",
+      "pot_bogota",
+      "cvp",
+      "circular48"
+    ]
   }
 ]

@@ -381,6 +381,11 @@
       }
     }
 
+    if (a.objetivo === "reconocer" && (a.municipio === "bosa" || a.municipio === "bogota")) {
+      r.guide = "guias/casa-sin-licencia-bosa.html";
+      r.guideText = "Leer la guía de casa sin licencia en Bosa";
+    }
+
     if (a.barrio === "no") {
       r.title = "Primero hay que revisar la legalización del barrio";
       r.text = soacha
@@ -415,6 +420,10 @@
       } else {
         r.title = "Tu caso apunta a un reconocimiento";
         r.text = "Es el trámite para poner en regla una construcción que ya existe y se hizo sin licencia. Exige demostrar cómo y cuándo se construyó y revisar su resistencia.";
+        r.list.push("Por regla general, la casa debe haberse terminado antes de julio de 2012.");
+        if (a.barrio === "si") {
+          r.list.push("Si es vivienda de interés social, pregunta primero en la alcaldía: el trámite puede ser gratis.");
+        }
         r.list.push("Reúne escritura, predial y recibos o fotos antiguas de la casa.", "Se hace un levantamiento y una revisión de la estructura.");
         if (soacha) r.list.push("El nuevo POT fijó plazos en algunos sectores: conviene revisarlo pronto.");
       }
