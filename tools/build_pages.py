@@ -18,6 +18,7 @@ script: edita data/content.js o este generador.
 """
 
 import argparse
+import hashlib
 import html
 import json
 import pathlib
@@ -210,8 +211,9 @@ def head(ctx):
     image_height = ctx.get("image_height", 630)
     preload = ctx.get("preload_image")
     preload_html = (
-        '<link rel="preload" as="image" href="{rel}{src}" fetchpriority="high">'.format(
-            rel=rel, src=esc(preload)
+        '<link rel="preload" as="image" href="{rel}{small}" media="(max-width: 760px)" fetchpriority="high">\n'
+        '<link rel="preload" as="image" href="{rel}{src}" media="(min-width: 760.02px)" fetchpriority="high">'.format(
+            rel=rel, src=esc(preload), small=esc(ctx.get("preload_mobile") or preload)
         )
         if preload
         else ""
@@ -2340,7 +2342,7 @@ def fecha_larga(d):
 
 
 def make_ctx(data, path, current, title, description, jsonld=None, image=None,
-             og_type="website", robots=None, preload_image=None, wa_message=None):
+             og_type="website", robots=None, preload_image=None, preload_mobile=None, wa_message=None):
     import datetime
 
     today = datetime.date.today()
@@ -2359,6 +2361,7 @@ def make_ctx(data, path, current, title, description, jsonld=None, image=None,
         "jsonld": jsonld,
         "image": image,
         "preload_image": preload_image,
+        "preload_mobile": preload_mobile,
         "og_type": og_type,
         "robots": robots or "index, follow, max-image-preview:large",
         "updated": fecha_larga(today),
@@ -2366,7 +2369,34 @@ def make_ctx(data, path, current, title, description, jsonld=None, image=None,
     }
 
 
+LOCAL_FILE = re.compile(
+    r'(\b(?:src|href|srcset|poster|data-src|data-src-mobile)=")((?:\./|\.\./)*|/)'
+    r'((?:assets/|data/)[^"?#\s]+|styles\.css|script\.js)"'
+)
+FILE_VERSIONS = {}
+
+
+def add_versions(content):
+    """Agrega ?v=<huella> a los archivos locales: si un archivo cambia, cambia su
+    direccion y ningun navegador muestra la copia vieja que tenia guardada."""
+
+    def repl(match):
+        name = match.group(3)
+        if name not in FILE_VERSIONS:
+            source = ROOT / name
+            FILE_VERSIONS[name] = (
+                hashlib.sha256(source.read_bytes()).hexdigest()[:8] if source.is_file() else ""
+            )
+        version = FILE_VERSIONS[name]
+        suffix = "?v=" + version if version else ""
+        return match.group(1) + match.group(2) + name + suffix + '"'
+
+    return LOCAL_FILE.sub(repl, content)
+
+
 def write(path, content):
+    if path.endswith(".html"):
+        content = add_versions(content)
     target = (OUT_DIR or ROOT) / path
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(content, encoding="utf-8", newline="\n")
@@ -2410,6 +2440,8 @@ def build():
         home_title,
         home_description,
         jsonld=home_jsonld,
+        preload_image="assets/img/hero-poster.jpg",
+        preload_mobile="assets/img/hero-mobile.jpg",
     )
     write("index.html", page(ctx, home_body(ctx)))
 
